@@ -1,0 +1,2253 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Stapsgewijze inleiding tot het webframework [ASP.NET Core MVC]">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-aspnetcoremvc-sept-2026/controllers-acties-routing.html">
+      
+      
+        <link rel="prev" href="inleiding.html">
+      
+      
+        <link rel="next" href="het-actiemodel.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>2. Controllers, acties, routing - Stapsgewijze inleiding tot het webframework [ASP.NET Core MVC]</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Stapsgewijze inleiding tot het webframework [ASP.NET Core MVC]";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-controllers-acties-routing" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Stapsgewijze inleiding tot het webframework [ASP.NET Core MVC]" class="md-header__button md-logo" aria-label="Stapsgewijze inleiding tot het webframework [ASP.NET Core MVC]" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Stapsgewijze inleiding tot het webframework [ASP.NET Core MVC]
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. Controllers, acties, routing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-aspnetcoremvc-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Stapsgewijze inleiding tot het webframework [ASP.NET Core MVC]" class="md-nav__button md-logo" aria-label="Stapsgewijze inleiding tot het webframework [ASP.NET Core MVC]" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Stapsgewijze inleiding tot het webframework [ASP.NET Core MVC]
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-aspnetcoremvc-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Controllers, acties, routing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="controllers-acties-routing.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Controllers, acties, routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-voorbeeld-01-de-structuur-van-een-applicatie-met-aspnet-core-mvc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Voorbeeld 01: de structuur van een applicatie met ASP.NET Core MVC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1. Voorbeeld 01: de structuur van een applicatie met ASP.NET Core MVC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#211-het-startpunt-programcs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.1. Het startpunt: Program.cs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#212-de-controller-controllershomecontrollercs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.2. De controller: Controllers/HomeController.cs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#213-uitvoering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.3. Uitvoering
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-voorbeeld-02-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Voorbeeld 02: routing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-voorbeeld-03-antwoorden-van-een-actie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Voorbeeld 03: antwoorden van een actie
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-voorbeeld-04-omleidingen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Voorbeeld 04: omleidingen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-voorbeeld-05-de-objecten-request-en-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Voorbeeld 05: de objecten Request en Response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-voorbeeld-06-services-en-dependency-injection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. Voorbeeld 06: services en dependency injection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.6. Voorbeeld 06: services en dependency injection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#261-het-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.1. Het product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#262-het-contract-van-de-service-iproductsservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.2. Het contract van de service: IProductsService
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#263-de-implementatie-productsservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.3. De implementatie: ProductsService
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#264-de-controller-productscontroller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.4. De controller ProductsController
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#265-de-controller-clientscontroller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.5. De controller ClientsController
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#266-registratie-van-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.6. Registratie van services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#267-uitvoering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6.7. Uitvoering
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="het-actiemodel.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Het actiemodel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-view-en-het-bijbehorende-model.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. De view en het bijbehorende model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="internationalisering.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Internationalisering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bereiken-van-gegevens.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Bereiken van gegevens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-levenscyclus-van-een-verzoek.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. De levenscyclus van een verzoek
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="authenticatie-en-autorisatie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Authenticatie en autorisatie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gelaagde-architectuur-en-gegevenstoegang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Gelaagde architectuur en gegevenstoegang
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tussentijdse-conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Tussentijdse conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="casus-de-applicatie-rdvmedecins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Casus: de applicatie RdvMedecins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bijlagen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Bijlagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="2-controllers-acties-routing">2. <span style="color: #2e74b5">Controllers, acties, routing</span></h1>
+<p>Dit hoofdstuk onderzoekt de weg die een aanvraag aflegt, van de browser naar de actie die haar verwerkt, en het antwoord dat die actie teruggeeft. Views worden pas in hoofdstuk 4 geïntroduceerd: hier geven acties rechtstreeks tekst of JSON terug.</p>
+<h2 id="21-voorbeeld-01-de-structuur-van-een-applicatie-met-aspnet-core-mvc">2.1. <span style="color: #2e74b5">Voorbeeld 01: de structuur van een applicatie met ASP.NET Core MVC</span></h2>
+<p>Het eerste voorbeeld is de kleinst mogelijke <em>[ASP.NET Core MVC]</em>-applicatie. Naast de bestanden <strong><em>[Example01.csproj]</em></strong> en <strong><em>[appsettings.json]</em></strong> uit de inleiding bevat het twee bestanden:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span>
+<span class="normal"><a href="#__codelineno-0-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>01-structure/
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>├── Controllers/
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>│   └── HomeController.cs
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>├── appsettings.json
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>├── Example01.csproj
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>└── Program.cs
+</code></pre></div></td></tr></table></div>
+<h3 id="211-het-startpunt-programcs">2.1.1. <span style="color: #1f4d78">Het startpunt: Program.cs</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-1-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-1-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-1-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-1-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-1-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-1-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-1-10">10</a></span>
+<span class="normal"><a href="#__codelineno-1-11">11</a></span>
+<span class="normal"><a href="#__codelineno-1-12">12</a></span>
+<span class="normal"><a href="#__codelineno-1-13">13</a></span>
+<span class="normal"><a href="#__codelineno-1-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="c1">// de applicatie-"builder": configuratie, logging, services...</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="kt">var</span><span class="w"> </span><span class="n">builder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WebApplication</span><span class="p">.</span><span class="n">CreateBuilder</span><span class="p">(</span><span class="n">args</span><span class="p">);</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="c1">// de services registreren die MVC nodig heeft om de controllers te vinden en uit te voeren</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddControllers</span><span class="p">();</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="c1">// de applicatie bouwen</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="kt">var</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="n">Build</span><span class="p">();</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="c1">// de routes die door de controllers worden gedeclareerd ([HttpGet("/")]...) worden geactiveerd</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="n">app</span><span class="p">.</span><span class="n">MapControllers</span><span class="p">();</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a>
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="c1">// de HTTP-server starten (standaard http://localhost:5000); Ctrl-C stopt hem</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="n">app</span><span class="p">.</span><span class="n">Run</span><span class="p">();</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code toelichten:</p>
+<ul>
+<li>Regel 2: <strong><em>[WebApplication.CreateBuilder]</em></strong> maakt de „builder” van de applicatie aan. Deze leest de configuratie (het bestand <strong><em>[appsettings.json]</em></strong>, omgevingsvariabelen enzovoort), stelt de logging in en bereidt de lijst met <strong>services</strong> van de applicatie voor, <strong><em>[builder.Services]</em></strong>. De parameter <strong><em>[args]</em></strong> bevat de opdrachtregelargumenten;</li>
+<li>regel 5: de services die <em>[MVC]</em> nodig heeft om de controllers van de applicatie te vinden en hun acties uit te voeren, worden aan de lijst toegevoegd;</li>
+<li>regel 8: de applicatie wordt gebouwd. Na deze regel kan de lijst met services niet meer worden gewijzigd;</li>
+<li>regel 11: de routes die de controllers declareren (de attributen <strong><em>[[HttpGet]]</em></strong>, <strong><em>[[Route]]</em></strong>..., die we nog zullen bespreken) worden geactiveerd: zonder deze regel zou nooit een actie worden aangeroepen;</li>
+<li>regel 14: start de webserver <em>[Kestrel]</em> en wacht op aanvragen totdat de applicatie wordt gestopt (<strong><em>[Ctrl-C]</em></strong>). Tenzij anders aangegeven, luistert de server op poort 5000.</li>
+</ul>
+<p>Dit bestand bevat geen klasse en geen methode <strong><em>met de naam [Main]</em></strong>: het is een <strong>programma met instructies op het hoogste niveau</strong>. De compiler van <em>[C#]</em> verpakt deze instructies zelf in een methode met de naam <strong><em>[Main]</em></strong>, die als startpunt van het programma dient. Merk ook op dat er geen <strong><em>[using]</em></strong>-directives zijn: <strong><em>[WebApplication]</em></strong> hoort bij de namespace <strong><em>[Microsoft.AspNetCore.Builder]</em></strong>, die automatisch wordt geïmporteerd (zie <strong><em>[ImplicitUsings]</em></strong> in de inleiding).</p>
+<h3 id="212-de-controller-controllershomecontrollercs">2.1.2. <span style="color: #1f4d78">De controller: Controllers/HomeController.cs</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.AspNetCore.Mvc</span><span class="p">;</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Example01.Controllers</span><span class="p">;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="c1">// een controller is een klasse die van Controller erft</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">HomeController</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Controller</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="p">{</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="w">    </span><span class="c1">// een actie: de methode die wordt aangeroepen voor het verzoek GET /</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="w">    </span><span class="na">[HttpGet("/")]</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Index</span><span class="p">()</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a><span class="w">        </span><span class="c1">// de waarde die de actie teruggeeft, is het antwoord dat naar de browser wordt gestuurd</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"Hello from ASP.NET Core MVC!"</span><span class="p">;</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regel 1: de namespace met de klasse <strong><em>[Controller]</em></strong> en de attributen van <em>[MVC]</em>;</li>
+<li>regel 3: de namespace voor de klassen in dit bestand. Volgens afspraak bevat deze de projectnaam ([Example01]) en de map van het bestand (<strong><em>[Controllers]</em></strong>). De vorm <strong><em>[namespace X;]</em></strong>  (zonder accolades) geldt voor het hele bestand;</li>
+<li>regel 6: een controller is een <strong>public</strong>-klasse die erft van de klasse <strong><em>[Controller]</em></strong>. Volgens afspraak eindigt de naam ervan op <strong><em>[Controller]</em></strong>. <em>[ASP.NET Core]</em> vindt de controllers van de applicatie automatisch: ze hoeven niet te worden gedeclareerd;</li>
+<li>regel 9: het attribuut <strong><em>[[HttpGet(&quot;/&quot;)]]</em></strong> koppelt de methode <strong><em>[Index]</em></strong> aan aanvragen <strong><em>[GET /]</em></strong>. Een methode die op deze manier aan een route is gekoppeld, is een <strong>actie</strong>. Een attribuut in <em>[C#]</em> wordt tussen blokhaken geschreven, direct vóór datgene wat het beschrijft: het voegt informatie toe aan de methode, die het framework bij het opstarten leest;</li>
+<li>Regel 13: de waarde die de actie teruggeeft, is het antwoord dat naar de browser wordt gestuurd.</li>
+</ul>
+<h3 id="213-uitvoering">2.1.3. <span style="color: #1f4d78">Uitvoering</span></h3>
+<p>Typ in een terminalvenster dat in de map <strong><em>[01-structure]</em></strong> is geopend <strong><em>[dotnet run]</em></strong>. Na de compilatie start de server:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span>
+<span class="normal"><a href="#__codelineno-3-4">4</a></span>
+<span class="normal"><a href="#__codelineno-3-5">5</a></span>
+<span class="normal"><a href="#__codelineno-3-6">6</a></span>
+<span class="normal"><a href="#__codelineno-3-7">7</a></span>
+<span class="normal"><a href="#__codelineno-3-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>info: Microsoft.Hosting.Lifetime[14]
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>      Now listening on: http://localhost:5000
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>info: Microsoft.Hosting.Lifetime[0]
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>      Application started. Press Ctrl+C to shut down.
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>info: Microsoft.Hosting.Lifetime[0]
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a>      Hosting environment: Production
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>info: Microsoft.Hosting.Lifetime[0]
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a>      Content root path: C:\course\examples\01-structure
+</code></pre></div></td></tr></table></div>
+<p>De opstartberichten geven het luisteradres aan (<strong><em>[http://localhost:5000]</em></strong>) en de runtime-omgeving: <strong><em>[Production]</em></strong>, de standaardomgeving. We zullen zien dat bepaald gedrag van <em>[ASP.NET Core]</em> afhangt van de omgeving (<strong><em>[Development]</em></strong> of <strong><em>[Production]</em></strong>). Laten we de URL <strong><em>[http://localhost:5000/]</em></strong> opvragen met een browser:</p>
+<p><img src="images/10000000000002BE0000006506AB28E7.png" width="428" height="62" style="width:11.322cm;height:1.63cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BE0000006506AB28E7.png" /></p>
+<p>en vervolgens met <em>[curl]</em>. De optie <strong><em>[-i]</em></strong> toont ook de HTTP-headers van het antwoord (we tonen er hier maar enkele):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>curl -i http://localhost:5000/
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span>
+<span class="normal"><a href="#__codelineno-5-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>Content-Type: text/plain; charset=utf-8
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>Hello from ASP.NET Core MVC!
+</code></pre></div></td></tr></table></div>
+<p>Een string die door een actie wordt teruggegeven, wordt verzonden met de header <strong><em>[Content-Type: text/plain]</em></strong>: de browser toont de string als platte tekst, zonder hem te interpreteren. Dit verschilt van <em>[NestJS]</em>, dat de string als HTML verstuurde (<strong><em>[text/html]</em></strong>). Voorbeeld 03 laat zien hoe u HTML verstuurt.</p>
+<h2 id="22-voorbeeld-02-routing">2.2. <span style="color: #2e74b5">Voorbeeld 02: routing</span></h2>
+<p>Routing koppelt een URL en een HTTP-methode (GET, POST...) aan een actie. Voorbeeld 02 heeft twee controllers:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span>
+<span class="normal"><a href="#__codelineno-6-4">4</a></span>
+<span class="normal"><a href="#__codelineno-6-5">5</a></span>
+<span class="normal"><a href="#__codelineno-6-6">6</a></span>
+<span class="normal"><a href="#__codelineno-6-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>02-routing/
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>├── Controllers/
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>│   ├── FirstController.cs
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>│   └── HomeController.cs
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a>├── appsettings.json
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>├── Example02.csproj
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a>└── Program.cs
+</code></pre></div></td></tr></table></div>
+<p>Het bestand <strong><em>[Program.cs]</em></strong> is identiek aan dat van voorbeeld 01: dit geldt voor alle voorbeelden in dit hoofdstuk, behalve het laatste. Het bestand <strong><em>[Controllers/HomeController.cs]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-7-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-7-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-7-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-7-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-7-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-7-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-7-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-7-10">10</a></span>
+<span class="normal"><a href="#__codelineno-7-11">11</a></span>
+<span class="normal"><a href="#__codelineno-7-12">12</a></span>
+<span class="normal"><a href="#__codelineno-7-13">13</a></span>
+<span class="normal"><a href="#__codelineno-7-14">14</a></span>
+<span class="normal"><a href="#__codelineno-7-15">15</a></span>
+<span class="normal"><a href="#__codelineno-7-16">16</a></span>
+<span class="normal"><a href="#__codelineno-7-17">17</a></span>
+<span class="normal"><a href="#__codelineno-7-18">18</a></span>
+<span class="normal"><a href="#__codelineno-7-19">19</a></span>
+<span class="normal"><a href="#__codelineno-7-20">20</a></span>
+<span class="normal"><a href="#__codelineno-7-21">21</a></span>
+<span class="normal"><a href="#__codelineno-7-22">22</a></span>
+<span class="normal"><a href="#__codelineno-7-23">23</a></span>
+<span class="normal"><a href="#__codelineno-7-24">24</a></span>
+<span class="normal"><a href="#__codelineno-7-25">25</a></span>
+<span class="normal"><a href="#__codelineno-7-26">26</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.AspNetCore.Mvc</span><span class="p">;</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Example02.Controllers</span><span class="p">;</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">HomeController</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Controller</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a><span class="p">{</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="w">    </span><span class="c1">// GET /: een HTML-pagina met links naar de andere acties</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a><span class="w">    </span><span class="na">[HttpGet("/")]</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">ContentResult</span><span class="w"> </span><span class="nf">Index</span><span class="p">()</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11"></a><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">html</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"""</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12"></a><span class="s">            &lt;h2&gt;Example 02 - routing&lt;/h2&gt;</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13"></a><span class="s">            &lt;ul&gt;</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14"></a><span class="s">              &lt;li&gt;&lt;a href="/first"&gt;/first&lt;/a&gt;&lt;/li&gt;</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15"></a><span class="s">              &lt;li&gt;&lt;a href="/first/action01"&gt;/first/action01&lt;/a&gt;&lt;/li&gt;</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16"></a><span class="s">              &lt;li&gt;&lt;a href="/first/products/17"&gt;/first/products/17&lt;/a&gt;&lt;/li&gt;</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17"></a><span class="s">              &lt;li&gt;&lt;a href="/first/products/17/reviews/3"&gt;/first/products/17/reviews/3&lt;/a&gt;&lt;/li&gt;</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18"></a><span class="s">              &lt;li&gt;&lt;a href="/first/files/images/logo.png"&gt;/first/files/images/logo.png&lt;/a&gt;&lt;/li&gt;</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19"></a><span class="s">              &lt;li&gt;&lt;a href="/first/products/abc"&gt;/first/products/abc&lt;/a&gt;&lt;/li&gt;</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20"></a><span class="s">              &lt;li&gt;&lt;a href="/unknown"&gt;/unknown&lt;/a&gt;&lt;/li&gt;</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21"></a><span class="s">            &lt;/ul&gt;</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22"></a><span class="s">            """</span><span class="p">;</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23"></a><span class="w">        </span><span class="c1">// Content(text, type): een antwoord waarvan we het type zelf kiezen (hier HTML)</span>
+<a id="__codelineno-7-24" name="__codelineno-7-24"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">html</span><span class="p">,</span><span class="w"> </span><span class="s">"text/html; charset=utf-8"</span><span class="p">);</span>
+<a id="__codelineno-7-25" name="__codelineno-7-25"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regel 9: de actie geeft geen string meer terug, maar een <strong><em>[ContentResult]</em></strong>: een antwoord waarvan de inhoud <strong>en</strong> het type zijn opgegeven;</li>
+<li>regels 11–22: een ruwe string in <em>[C#]</em> (<em>[raw string literal]</em>), begrensd door drie aanhalingstekens. Deze kan meerdere regels beslaan en aanhalingstekens bevatten zonder dat ze hoeven te worden geëscaped. De spaties vóór de afsluitende <strong><em>[&quot;&quot;&quot;]</em></strong> worden van elke regel verwijderd;</li>
+<li>regel 24: de methode <strong><em>[Content(text, type)]</em></strong> van de klasse <strong><em>[Controller]</em></strong> genereert een <strong><em>[ContentResult]</em></strong>. Het type <strong><em>[text/html]</em></strong> geeft de browser de opdracht de tekst als HTML te interpreteren.</li>
+</ul>
+<p>De actie <strong><em>[Index]</em></strong> geeft dus een HTML-pagina terug met koppelingen naar de acties van de andere controller:</p>
+<p><img src="images/10000000000002BE000000EEA17D0349.png" width="428" height="145" style="width:11.322cm;height:3.838cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BE000000EEA17D0349.png" /></p>
+<p>Het bestand <strong><em>[Controllers/FirstController.cs]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-8-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-8-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-8-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-8-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-8-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-8-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-8-10">10</a></span>
+<span class="normal"><a href="#__codelineno-8-11">11</a></span>
+<span class="normal"><a href="#__codelineno-8-12">12</a></span>
+<span class="normal"><a href="#__codelineno-8-13">13</a></span>
+<span class="normal"><a href="#__codelineno-8-14">14</a></span>
+<span class="normal"><a href="#__codelineno-8-15">15</a></span>
+<span class="normal"><a href="#__codelineno-8-16">16</a></span>
+<span class="normal"><a href="#__codelineno-8-17">17</a></span>
+<span class="normal"><a href="#__codelineno-8-18">18</a></span>
+<span class="normal"><a href="#__codelineno-8-19">19</a></span>
+<span class="normal"><a href="#__codelineno-8-20">20</a></span>
+<span class="normal"><a href="#__codelineno-8-21">21</a></span>
+<span class="normal"><a href="#__codelineno-8-22">22</a></span>
+<span class="normal"><a href="#__codelineno-8-23">23</a></span>
+<span class="normal"><a href="#__codelineno-8-24">24</a></span>
+<span class="normal"><a href="#__codelineno-8-25">25</a></span>
+<span class="normal"><a href="#__codelineno-8-26">26</a></span>
+<span class="normal"><a href="#__codelineno-8-27">27</a></span>
+<span class="normal"><a href="#__codelineno-8-28">28</a></span>
+<span class="normal"><a href="#__codelineno-8-29">29</a></span>
+<span class="normal"><a href="#__codelineno-8-30">30</a></span>
+<span class="normal"><a href="#__codelineno-8-31">31</a></span>
+<span class="normal"><a href="#__codelineno-8-32">32</a></span>
+<span class="normal"><a href="#__codelineno-8-33">33</a></span>
+<span class="normal"><a href="#__codelineno-8-34">34</a></span>
+<span class="normal"><a href="#__codelineno-8-35">35</a></span>
+<span class="normal"><a href="#__codelineno-8-36">36</a></span>
+<span class="normal"><a href="#__codelineno-8-37">37</a></span>
+<span class="normal"><a href="#__codelineno-8-38">38</a></span>
+<span class="normal"><a href="#__codelineno-8-39">39</a></span>
+<span class="normal"><a href="#__codelineno-8-40">40</a></span>
+<span class="normal"><a href="#__codelineno-8-41">41</a></span>
+<span class="normal"><a href="#__codelineno-8-42">42</a></span>
+<span class="normal"><a href="#__codelineno-8-43">43</a></span>
+<span class="normal"><a href="#__codelineno-8-44">44</a></span>
+<span class="normal"><a href="#__codelineno-8-45">45</a></span>
+<span class="normal"><a href="#__codelineno-8-46">46</a></span>
+<span class="normal"><a href="#__codelineno-8-47">47</a></span>
+<span class="normal"><a href="#__codelineno-8-48">48</a></span>
+<span class="normal"><a href="#__codelineno-8-49">49</a></span>
+<span class="normal"><a href="#__codelineno-8-50">50</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.AspNetCore.Mvc</span><span class="p">;</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Example02.Controllers</span><span class="p">;</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a><span class="c1">// prefix die alle routes van de controller gemeen hebben</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="na">[Route("first")]</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">FirstController</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Controller</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a><span class="p">{</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9"></a><span class="w">    </span><span class="c1">// GET /first</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10"></a><span class="w">    </span><span class="na">[HttpGet("")]</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Index</span><span class="p">()</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"Action [Index] of the [First] controller"</span><span class="p">;</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15"></a>
+<a id="__codelineno-8-16" name="__codelineno-8-16"></a><span class="w">    </span><span class="c1">// GET /first/action01</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17"></a><span class="w">    </span><span class="na">[HttpGet("action01")]</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Action01</span><span class="p">()</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"Action [Action01] of the [First] controller, GET request"</span><span class="p">;</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22"></a>
+<a id="__codelineno-8-23" name="__codelineno-8-23"></a><span class="w">    </span><span class="c1">// POST /first/action01: hetzelfde pad, een andere HTTP-methode</span>
+<a id="__codelineno-8-24" name="__codelineno-8-24"></a><span class="w">    </span><span class="na">[HttpPost("action01")]</span>
+<a id="__codelineno-8-25" name="__codelineno-8-25"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Action01Post</span><span class="p">()</span>
+<a id="__codelineno-8-26" name="__codelineno-8-26"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-8-27" name="__codelineno-8-27"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"Action [Action01Post] of the [First] controller, POST request"</span><span class="p">;</span>
+<a id="__codelineno-8-28" name="__codelineno-8-28"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-29" name="__codelineno-8-29"></a>
+<a id="__codelineno-8-30" name="__codelineno-8-30"></a><span class="w">    </span><span class="c1">// GET /first/products/17: {id} is een routeparameter, ":int" een beperking</span>
+<a id="__codelineno-8-31" name="__codelineno-8-31"></a><span class="w">    </span><span class="na">[HttpGet("products/{id:int}")]</span>
+<a id="__codelineno-8-32" name="__codelineno-8-32"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Product</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">)</span>
+<a id="__codelineno-8-33" name="__codelineno-8-33"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-8-34" name="__codelineno-8-34"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"Product no. {id}"</span><span class="p">;</span>
+<a id="__codelineno-8-35" name="__codelineno-8-35"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-36" name="__codelineno-8-36"></a>
+<a id="__codelineno-8-37" name="__codelineno-8-37"></a><span class="w">    </span><span class="c1">// GET /first/products/17/reviews/3: twee routeparameters</span>
+<a id="__codelineno-8-38" name="__codelineno-8-38"></a><span class="w">    </span><span class="na">[HttpGet("products/{id:int}/reviews/{number:int}")]</span>
+<a id="__codelineno-8-39" name="__codelineno-8-39"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Review</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">)</span>
+<a id="__codelineno-8-40" name="__codelineno-8-40"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-8-41" name="__codelineno-8-41"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"Review no. {number} of product no. {id}"</span><span class="p">;</span>
+<a id="__codelineno-8-42" name="__codelineno-8-42"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-43" name="__codelineno-8-43"></a>
+<a id="__codelineno-8-44" name="__codelineno-8-44"></a><span class="w">    </span><span class="c1">// GET /first/files/...: {**path} accepteert elk padeinde</span>
+<a id="__codelineno-8-45" name="__codelineno-8-45"></a><span class="w">    </span><span class="na">[HttpGet("files/{**path}")]</span>
+<a id="__codelineno-8-46" name="__codelineno-8-46"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">File</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">path</span><span class="p">)</span>
+<a id="__codelineno-8-47" name="__codelineno-8-47"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-8-48" name="__codelineno-8-48"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"Requested file: {path}"</span><span class="p">;</span>
+<a id="__codelineno-8-49" name="__codelineno-8-49"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-50" name="__codelineno-8-50"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code toelichten:</p>
+<ul>
+<li>regel 6: het attribuut <strong><em>[[Route(&quot;first&quot;)]]</em></strong>, dat op de klasse wordt toegepast, legt het voorvoegsel vast dat alle routes van de controller gemeen hebben: de acties ervan verwerken URL-paden die beginnen met <strong><em>[/first]</em></strong>;</li>
+<li>regels 10–11: <strong><em>[[HttpGet(&quot;&quot;)]]</em></strong>: de actie <strong><em>[Index]</em></strong> verwerkt <strong><em>[GET /first]</em></strong>. De URL van een actie is de samenvoeging van het voorvoegsel van de controller en het pad van de actie;</li>
+<li>regels 17–18: de actie <strong><em>[Action01]</em></strong> verwerkt <strong><em>[GET /first/action01]</em></strong>;</li>
+<li>regels 24–25: hetzelfde pad, maar voor de methode POST: <strong><em>[[HttpPost]]</em></strong> vervangt <strong><em>[[HttpGet]]</em></strong>. Er bestaan ook <strong><em>[[HttpPut]]</em></strong>, <strong><em>[[HttpDelete]]</em></strong>, <strong><em>[[HttpPatch]]</em></strong>... De naam van de methode in <em>[C#]</em> (<strong><em>[Action01Post]</em></strong>) is willekeurig: voor de routing zijn alleen de attributen van belang. Bovendien kunnen binnen dezelfde klasse twee methoden niet dezelfde naam met dezelfde parameters hebben;</li>
+<li>regels 31–32: <strong><em>[{id}]</em></strong> is een <strong>routeparameter</strong>: dit segment van de URL kan meerdere waarden aannemen. <strong><em>[:int]</em></strong> is een <strong>beperking</strong>: het segment moet een geheel getal zijn, anders komt de route niet overeen. De waarde van het segment wordt doorgegeven aan de parameter van de actie met dezelfde naam, <strong><em>[id]</em></strong>, die al is geconverteerd naar <strong><em>[int]</em></strong>: voor <strong><em>[/first/products/17]</em></strong> is <strong><em>[id]</em></strong> gelijk aan het getal 17. Dit is de <strong>modelbinding</strong> (<em>[model binding]</em>), die het volgende hoofdstuk uitgebreid behandelt;</li>
+<li>regels 38–39: twee routeparameters, doorgegeven aan twee parameters van de actie;</li>
+<li>regels 44–46: <strong><em>[{**path}]</em></strong> is een „catch-all”-parameter (<em>[catch-all]</em>): deze accepteert elk einde van de URL, inclusief <strong><em>[/]</em></strong>.</li>
+</ul>
+<p>Hier zijn de resultaten van enkele aanvragen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>curl -i http://localhost:5000/first
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span>
+<span class="normal"><a href="#__codelineno-10-3">3</a></span>
+<span class="normal"><a href="#__codelineno-10-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a>Content-Type: text/plain; charset=utf-8
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a>Action [Index] of the [First] controller
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>curl -i http://localhost:5000/first/action01
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span>
+<span class="normal"><a href="#__codelineno-12-2">2</a></span>
+<span class="normal"><a href="#__codelineno-12-3">3</a></span>
+<span class="normal"><a href="#__codelineno-12-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-12-2" name="__codelineno-12-2"></a>Content-Type: text/plain; charset=utf-8
+<a id="__codelineno-12-3" name="__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4"></a>Action [Action01] of the [First] controller, GET request
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a>curl -i http://localhost:5000/first/products/17
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1">1</a></span>
+<span class="normal"><a href="#__codelineno-14-2">2</a></span>
+<span class="normal"><a href="#__codelineno-14-3">3</a></span>
+<span class="normal"><a href="#__codelineno-14-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-14-2" name="__codelineno-14-2"></a>Content-Type: text/plain; charset=utf-8
+<a id="__codelineno-14-3" name="__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4"></a>Product no. 17
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a>curl -i http://localhost:5000/first/products/17/reviews/3
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span>
+<span class="normal"><a href="#__codelineno-16-2">2</a></span>
+<span class="normal"><a href="#__codelineno-16-3">3</a></span>
+<span class="normal"><a href="#__codelineno-16-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-16-2" name="__codelineno-16-2"></a>Content-Type: text/plain; charset=utf-8
+<a id="__codelineno-16-3" name="__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4"></a>Review no. 3 of product no. 17
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a>curl -i http://localhost:5000/first/files/images/logo.png
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1">1</a></span>
+<span class="normal"><a href="#__codelineno-18-2">2</a></span>
+<span class="normal"><a href="#__codelineno-18-3">3</a></span>
+<span class="normal"><a href="#__codelineno-18-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-18-2" name="__codelineno-18-2"></a>Content-Type: text/plain; charset=utf-8
+<a id="__codelineno-18-3" name="__codelineno-18-3"></a>
+<a id="__codelineno-18-4" name="__codelineno-18-4"></a>Requested file: images/logo.png
+</code></pre></div></td></tr></table></div>
+<p>Om een POST-aanvraag te versturen, gebruikt u de optie <strong><em>[-X POST]</em></strong> van <em>[curl]</em>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1"></a>curl -i -X POST http://localhost:5000/first/action01
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1">1</a></span>
+<span class="normal"><a href="#__codelineno-20-2">2</a></span>
+<span class="normal"><a href="#__codelineno-20-3">3</a></span>
+<span class="normal"><a href="#__codelineno-20-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-20-2" name="__codelineno-20-2"></a>Content-Type: text/plain; charset=utf-8
+<a id="__codelineno-20-3" name="__codelineno-20-3"></a>
+<a id="__codelineno-20-4" name="__codelineno-20-4"></a>Action [Action01Post] of the [First] controller, POST request
+</code></pre></div></td></tr></table></div>
+<p>Een HTTP-methode die voor dit pad door geen enkele actie wordt afgehandeld, leidt tot een 405-fout (<em>[Method Not Allowed]</em>). De header <strong><em>[Allow]</em></strong> somt de geaccepteerde methoden op:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1"></a>curl -i -X PUT http://localhost:5000/first/action01
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1">1</a></span>
+<span class="normal"><a href="#__codelineno-22-2">2</a></span>
+<span class="normal"><a href="#__codelineno-22-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1"></a>HTTP/1.1 405 Method Not Allowed
+<a id="__codelineno-22-2" name="__codelineno-22-2"></a>Content-Length: 0
+<a id="__codelineno-22-3" name="__codelineno-22-3"></a>Allow: GET, POST
+</code></pre></div></td></tr></table></div>
+<p>Ten slotte leidt een URL die door geen enkele route wordt afgehandeld, tot een 404-fout. Dat geldt ook voor een id dat niet voldoet aan de beperking <strong><em>[:int]</em></strong>: geen enkele route komt overeen met <strong><em>[/first/products/abc]</em></strong>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-23-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1"></a>curl -i http://localhost:5000/first/products/abc
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-24-1">1</a></span>
+<span class="normal"><a href="#__codelineno-24-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1"></a>HTTP/1.1 404 Not Found
+<a id="__codelineno-24-2" name="__codelineno-24-2"></a>Content-Length: 0
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-25-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1"></a>curl -i http://localhost:5000/unknown
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1">1</a></span>
+<span class="normal"><a href="#__codelineno-26-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1"></a>HTTP/1.1 404 Not Found
+<a id="__codelineno-26-2" name="__codelineno-26-2"></a>Content-Length: 0
+</code></pre></div></td></tr></table></div>
+<p>Het 404-antwoord van <em>[ASP.NET Core]</em> heeft geen inhoud (<strong><em>[Content-Length: 0]</em></strong>): de browser toont zijn eigen foutpagina.</p>
+<p><img src="images/10000000000002BE000000652118660C.png" width="428" height="62" style="width:11.322cm;height:1.63cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BE000000652118660C.png" /></p>
+<p>Hoofdstuk 7 laat zien hoe u dit lege antwoord vervangt door een HTML-pagina.</p>
+<h2 id="23-voorbeeld-03-antwoorden-van-een-actie">2.3. <span style="color: #2e74b5">Voorbeeld 03: antwoorden van een actie</span></h2>
+<p>Wat een actie teruggeeft, bepaalt het HTTP-antwoord. Voorbeeld 03 bespreekt de belangrijkste gevallen. Het bestand <strong><em>[Controllers/ResponsesController.cs]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-27-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-27-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-27-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-27-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-27-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-27-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-27-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-27-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-27-10">10</a></span>
+<span class="normal"><a href="#__codelineno-27-11">11</a></span>
+<span class="normal"><a href="#__codelineno-27-12">12</a></span>
+<span class="normal"><a href="#__codelineno-27-13">13</a></span>
+<span class="normal"><a href="#__codelineno-27-14">14</a></span>
+<span class="normal"><a href="#__codelineno-27-15">15</a></span>
+<span class="normal"><a href="#__codelineno-27-16">16</a></span>
+<span class="normal"><a href="#__codelineno-27-17">17</a></span>
+<span class="normal"><a href="#__codelineno-27-18">18</a></span>
+<span class="normal"><a href="#__codelineno-27-19">19</a></span>
+<span class="normal"><a href="#__codelineno-27-20">20</a></span>
+<span class="normal"><a href="#__codelineno-27-21">21</a></span>
+<span class="normal"><a href="#__codelineno-27-22">22</a></span>
+<span class="normal"><a href="#__codelineno-27-23">23</a></span>
+<span class="normal"><a href="#__codelineno-27-24">24</a></span>
+<span class="normal"><a href="#__codelineno-27-25">25</a></span>
+<span class="normal"><a href="#__codelineno-27-26">26</a></span>
+<span class="normal"><a href="#__codelineno-27-27">27</a></span>
+<span class="normal"><a href="#__codelineno-27-28">28</a></span>
+<span class="normal"><a href="#__codelineno-27-29">29</a></span>
+<span class="normal"><a href="#__codelineno-27-30">30</a></span>
+<span class="normal"><a href="#__codelineno-27-31">31</a></span>
+<span class="normal"><a href="#__codelineno-27-32">32</a></span>
+<span class="normal"><a href="#__codelineno-27-33">33</a></span>
+<span class="normal"><a href="#__codelineno-27-34">34</a></span>
+<span class="normal"><a href="#__codelineno-27-35">35</a></span>
+<span class="normal"><a href="#__codelineno-27-36">36</a></span>
+<span class="normal"><a href="#__codelineno-27-37">37</a></span>
+<span class="normal"><a href="#__codelineno-27-38">38</a></span>
+<span class="normal"><a href="#__codelineno-27-39">39</a></span>
+<span class="normal"><a href="#__codelineno-27-40">40</a></span>
+<span class="normal"><a href="#__codelineno-27-41">41</a></span>
+<span class="normal"><a href="#__codelineno-27-42">42</a></span>
+<span class="normal"><a href="#__codelineno-27-43">43</a></span>
+<span class="normal"><a href="#__codelineno-27-44">44</a></span>
+<span class="normal"><a href="#__codelineno-27-45">45</a></span>
+<span class="normal"><a href="#__codelineno-27-46">46</a></span>
+<span class="normal"><a href="#__codelineno-27-47">47</a></span>
+<span class="normal"><a href="#__codelineno-27-48">48</a></span>
+<span class="normal"><a href="#__codelineno-27-49">49</a></span>
+<span class="normal"><a href="#__codelineno-27-50">50</a></span>
+<span class="normal"><a href="#__codelineno-27-51">51</a></span>
+<span class="normal"><a href="#__codelineno-27-52">52</a></span>
+<span class="normal"><a href="#__codelineno-27-53">53</a></span>
+<span class="normal"><a href="#__codelineno-27-54">54</a></span>
+<span class="normal"><a href="#__codelineno-27-55">55</a></span>
+<span class="normal"><a href="#__codelineno-27-56">56</a></span>
+<span class="normal"><a href="#__codelineno-27-57">57</a></span>
+<span class="normal"><a href="#__codelineno-27-58">58</a></span>
+<span class="normal"><a href="#__codelineno-27-59">59</a></span>
+<span class="normal"><a href="#__codelineno-27-60">60</a></span>
+<span class="normal"><a href="#__codelineno-27-61">61</a></span>
+<span class="normal"><a href="#__codelineno-27-62">62</a></span>
+<span class="normal"><a href="#__codelineno-27-63">63</a></span>
+<span class="normal"><a href="#__codelineno-27-64">64</a></span>
+<span class="normal"><a href="#__codelineno-27-65">65</a></span>
+<span class="normal"><a href="#__codelineno-27-66">66</a></span>
+<span class="normal"><a href="#__codelineno-27-67">67</a></span>
+<span class="normal"><a href="#__codelineno-27-68">68</a></span>
+<span class="normal"><a href="#__codelineno-27-69">69</a></span>
+<span class="normal"><a href="#__codelineno-27-70">70</a></span>
+<span class="normal"><a href="#__codelineno-27-71">71</a></span>
+<span class="normal"><a href="#__codelineno-27-72">72</a></span>
+<span class="normal"><a href="#__codelineno-27-73">73</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.AspNetCore.Mvc</span><span class="p">;</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2"></a>
+<a id="__codelineno-27-3" name="__codelineno-27-3"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Example03.Controllers</span><span class="p">;</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4"></a>
+<a id="__codelineno-27-5" name="__codelineno-27-5"></a><span class="na">[Route("responses")]</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ResponsesController</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Controller</span>
+<a id="__codelineno-27-7" name="__codelineno-27-7"></a><span class="p">{</span>
+<a id="__codelineno-27-8" name="__codelineno-27-8"></a><span class="w">    </span><span class="c1">// een string: ongewijzigd verzonden, met het type [text/plain]</span>
+<a id="__codelineno-27-9" name="__codelineno-27-9"></a><span class="w">    </span><span class="na">[HttpGet("text")]</span>
+<a id="__codelineno-27-10" name="__codelineno-27-10"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Text</span><span class="p">()</span>
+<a id="__codelineno-27-11" name="__codelineno-27-11"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-27-12" name="__codelineno-27-12"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"&lt;h1&gt;Action [Text]&lt;/h1&gt;"</span><span class="p">;</span>
+<a id="__codelineno-27-13" name="__codelineno-27-13"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-14" name="__codelineno-27-14"></a>
+<a id="__codelineno-27-15" name="__codelineno-27-15"></a><span class="w">    </span><span class="c1">// dezelfde string, aangekondigd als HTML: de browser interpreteert hem</span>
+<a id="__codelineno-27-16" name="__codelineno-27-16"></a><span class="w">    </span><span class="na">[HttpGet("html")]</span>
+<a id="__codelineno-27-17" name="__codelineno-27-17"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">ContentResult</span><span class="w"> </span><span class="nf">Html</span><span class="p">()</span>
+<a id="__codelineno-27-18" name="__codelineno-27-18"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-27-19" name="__codelineno-27-19"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="s">"&lt;h1&gt;Action [Html]&lt;/h1&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s">"text/html; charset=utf-8"</span><span class="p">);</span>
+<a id="__codelineno-27-20" name="__codelineno-27-20"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-21" name="__codelineno-27-21"></a>
+<a id="__codelineno-27-22" name="__codelineno-27-22"></a><span class="w">    </span><span class="c1">// een object: geserialiseerd naar JSON, met het type [application/json]</span>
+<a id="__codelineno-27-23" name="__codelineno-27-23"></a><span class="w">    </span><span class="na">[HttpGet("json")]</span>
+<a id="__codelineno-27-24" name="__codelineno-27-24"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">object</span><span class="w"> </span><span class="nf">Json</span><span class="p">()</span>
+<a id="__codelineno-27-25" name="__codelineno-27-25"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-27-26" name="__codelineno-27-26"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lastName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Martin"</span><span class="p">,</span><span class="w"> </span><span class="n">firstName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Jean"</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="w"> </span><span class="p">};</span>
+<a id="__codelineno-27-27" name="__codelineno-27-27"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-28" name="__codelineno-27-28"></a>
+<a id="__codelineno-27-29" name="__codelineno-27-29"></a><span class="w">    </span><span class="c1">// een array: ook geserialiseerd naar JSON</span>
+<a id="__codelineno-27-30" name="__codelineno-27-30"></a><span class="w">    </span><span class="na">[HttpGet("array")]</span>
+<a id="__codelineno-27-31" name="__codelineno-27-31"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="nf">Array</span><span class="p">()</span>
+<a id="__codelineno-27-32" name="__codelineno-27-32"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-27-33" name="__codelineno-27-33"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="s">"Mme"</span><span class="p">,</span><span class="w"> </span><span class="s">"Melle"</span><span class="p">,</span><span class="w"> </span><span class="s">"Mr"</span><span class="p">];</span>
+<a id="__codelineno-27-34" name="__codelineno-27-34"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-35" name="__codelineno-27-35"></a>
+<a id="__codelineno-27-36" name="__codelineno-27-36"></a><span class="w">    </span><span class="c1">// IActionResult: de actie kiest het volledige antwoord (code, inhoud)</span>
+<a id="__codelineno-27-37" name="__codelineno-27-37"></a><span class="w">    </span><span class="c1">// StatusCode(201, ...): de code 201 (Created) in plaats van 200 (OK)</span>
+<a id="__codelineno-27-38" name="__codelineno-27-38"></a><span class="w">    </span><span class="na">[HttpGet("created")]</span>
+<a id="__codelineno-27-39" name="__codelineno-27-39"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IActionResult</span><span class="w"> </span><span class="nf">ResourceCreated</span><span class="p">()</span>
+<a id="__codelineno-27-40" name="__codelineno-27-40"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-27-41" name="__codelineno-27-41"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nf">StatusCode</span><span class="p">(</span><span class="mi">201</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"resource created"</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-27-42" name="__codelineno-27-42"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-43" name="__codelineno-27-43"></a>
+<a id="__codelineno-27-44" name="__codelineno-27-44"></a><span class="w">    </span><span class="c1">// geen antwoord: de code 204 (No Content) betekent "niets weer te geven"</span>
+<a id="__codelineno-27-45" name="__codelineno-27-45"></a><span class="w">    </span><span class="na">[HttpGet("empty")]</span>
+<a id="__codelineno-27-46" name="__codelineno-27-46"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IActionResult</span><span class="w"> </span><span class="nf">EmptyResponse</span><span class="p">()</span>
+<a id="__codelineno-27-47" name="__codelineno-27-47"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-27-48" name="__codelineno-27-48"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nf">NoContent</span><span class="p">();</span>
+<a id="__codelineno-27-49" name="__codelineno-27-49"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-50" name="__codelineno-27-50"></a>
+<a id="__codelineno-27-51" name="__codelineno-27-51"></a><span class="w">    </span><span class="c1">// een asynchrone actie: ASP.NET wacht op het einde van de taak (Task)</span>
+<a id="__codelineno-27-52" name="__codelineno-27-52"></a><span class="w">    </span><span class="na">[HttpGet("task")]</span>
+<a id="__codelineno-27-53" name="__codelineno-27-53"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="kt">object</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AsyncTask</span><span class="p">()</span>
+<a id="__codelineno-27-54" name="__codelineno-27-54"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-27-55" name="__codelineno-27-55"></a><span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTime</span><span class="p">.</span><span class="n">Now</span><span class="p">;</span>
+<a id="__codelineno-27-56" name="__codelineno-27-56"></a><span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="n">Task</span><span class="p">.</span><span class="n">Delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span><span class="w"> </span><span class="c1">// een wachttijd van 500 ms, zonder de server te blokkeren</span>
+<a id="__codelineno-27-57" name="__codelineno-27-57"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">wait</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">$"{(DateTime.Now - start).TotalMilliseconds:0} ms"</span><span class="w"> </span><span class="p">};</span>
+<a id="__codelineno-27-58" name="__codelineno-27-58"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-59" name="__codelineno-27-59"></a>
+<a id="__codelineno-27-60" name="__codelineno-27-60"></a><span class="w">    </span><span class="c1">// een "verwachte" fout: NotFound(...) levert een 404-antwoord op</span>
+<a id="__codelineno-27-61" name="__codelineno-27-61"></a><span class="w">    </span><span class="na">[HttpGet("not-found")]</span>
+<a id="__codelineno-27-62" name="__codelineno-27-62"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IActionResult</span><span class="w"> </span><span class="nf">NotFoundError</span><span class="p">()</span>
+<a id="__codelineno-27-63" name="__codelineno-27-63"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-27-64" name="__codelineno-27-64"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nf">NotFound</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"This resource does not exist"</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-27-65" name="__codelineno-27-65"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-66" name="__codelineno-27-66"></a>
+<a id="__codelineno-27-67" name="__codelineno-27-67"></a><span class="w">    </span><span class="c1">// een "onverwachte" fout: een onafgehandelde exception levert een 500-antwoord op</span>
+<a id="__codelineno-27-68" name="__codelineno-27-68"></a><span class="w">    </span><span class="na">[HttpGet("exception")]</span>
+<a id="__codelineno-27-69" name="__codelineno-27-69"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Exception</span><span class="p">()</span>
+<a id="__codelineno-27-70" name="__codelineno-27-70"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-27-71" name="__codelineno-27-71"></a><span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">InvalidOperationException</span><span class="p">(</span><span class="s">"An unexpected error"</span><span class="p">);</span>
+<a id="__codelineno-27-72" name="__codelineno-27-72"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-73" name="__codelineno-27-73"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code toelichten:</p>
+<ul>
+<li>regels 9–12: een string wordt ongewijzigd verzonden, met de header <strong><em>[Content-Type: text/plain; charset=utf-8]</em></strong>;</li>
+<li>regels 16–19: dezelfde string, gedeclareerd als HTML (zie voorbeeld 02): de browser interpreteert hem;</li>
+<li>regels 23–26: een object wordt als JSON <strong>geserialiseerd</strong>, met de header <strong><em>[Content-Type: application/json]</em></strong>. <strong><em>[new { lastName = ..., firstName = ... }]</em></strong> maakt een object van een <strong>anoniem type</strong>: een naamloos type dat door de compiler wordt gegenereerd en handig is voor gegevens die maar één keer worden gebruikt. De eigenschapsnamen van de JSON worden geschreven in „camelCase” (eerste letter een kleine letter), volgens de conventie van <em>[JavaScript]</em>;</li>
+<li>regels 30–33: ook een array wordt als JSON geserialiseerd. <strong><em>[[&quot;Mme&quot;, &quot;Melle&quot;, &quot;Mr&quot;]]</em></strong> is een <strong>collection expression</strong> (<em>[C#]</em> 12), die hier een array van strings maakt;</li>
+<li>regels 39–41: wanneer de actie de statuscode moet kiezen, geeft ze een <strong><em>[IActionResult]</em></strong> terug: een object dat het volledige antwoord beschrijft. De methoden van de klasse <strong><em>[Controller]</em></strong> genereren er veel van: <strong><em>[StatusCode(201, object)]</em></strong> levert een antwoord met code 201 op (<em>[Created]</em>) waarvan de inhoud het in JSON geserialiseerde object is;</li>
+<li>regels 46–48: <strong><em>[NoContent()]</em></strong> geeft statuscode 204 terug (<em>[No Content]</em>): „geen inhoud”;</li>
+<li>regels 53–57: een actie kan <strong>asynchroon</strong> (<strong><em>[async]</em></strong>) zijn: ze geeft dan een taak terug (<strong><em>[Task&lt;T&gt;]</em></strong>), het equivalent van een promise (<em>[JavaScript]</em>), en <em>[ASP.NET Core]</em> wacht tot de taak is voltooid voordat het antwoordt. <strong><em>[await Task.Delay(500)]</em></strong> wacht 500 ms <strong>zonder de server te blokkeren</strong>: tijdens het wachten wordt de thread die de actie uitvoerde, teruggegeven aan de server, die hem kan gebruiken om andere aanvragen te verwerken. Zo worden alle acties geschreven die een database bevragen;</li>
+<li>regels 62–64: een door het programma verwachte fout: <strong><em>[NotFound(object)]</em></strong> geeft een 404-antwoord met JSON-inhoud terug. Zo bestaan er ook <strong><em>[BadRequest(...)]</em></strong> (400), <strong><em>[Unauthorized()]</em></strong> (401), <strong><em>[Forbid()]</em></strong> (403), <strong><em>[Ok(...)]</em></strong> (200)...;</li>
+<li>regels 69–71: een <strong>onverwachte</strong> fout: de actie genereert een exception die ze niet afhandelt. <em>[ASP.NET Core]</em> antwoordt dan met een 500-fout (<em>[Internal Server Error]</em>).</li>
+</ul>
+<p>Ontvangen antwoorden:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-28-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1"></a>curl -i http://localhost:5000/responses/text
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-29-1">1</a></span>
+<span class="normal"><a href="#__codelineno-29-2">2</a></span>
+<span class="normal"><a href="#__codelineno-29-3">3</a></span>
+<span class="normal"><a href="#__codelineno-29-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-29-2" name="__codelineno-29-2"></a>Content-Type: text/plain; charset=utf-8
+<a id="__codelineno-29-3" name="__codelineno-29-3"></a>
+<a id="__codelineno-29-4" name="__codelineno-29-4"></a>&lt;h1&gt;Action [Text]&lt;/h1&gt;
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-30-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1"></a>curl -i http://localhost:5000/responses/html
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-31-1">1</a></span>
+<span class="normal"><a href="#__codelineno-31-2">2</a></span>
+<span class="normal"><a href="#__codelineno-31-3">3</a></span>
+<span class="normal"><a href="#__codelineno-31-4">4</a></span>
+<span class="normal"><a href="#__codelineno-31-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-31-2" name="__codelineno-31-2"></a>Content-Length: 22
+<a id="__codelineno-31-3" name="__codelineno-31-3"></a>Content-Type: text/html; charset=utf-8
+<a id="__codelineno-31-4" name="__codelineno-31-4"></a>
+<a id="__codelineno-31-5" name="__codelineno-31-5"></a>&lt;h1&gt;Action [Html]&lt;/h1&gt;
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-32-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1"></a>curl -i http://localhost:5000/responses/json
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-33-1">1</a></span>
+<span class="normal"><a href="#__codelineno-33-2">2</a></span>
+<span class="normal"><a href="#__codelineno-33-3">3</a></span>
+<span class="normal"><a href="#__codelineno-33-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-33-2" name="__codelineno-33-2"></a>Content-Type: application/json; charset=utf-8
+<a id="__codelineno-33-3" name="__codelineno-33-3"></a>
+<a id="__codelineno-33-4" name="__codelineno-33-4"></a>{"lastName":"Martin","firstName":"Jean","age":42}
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-34-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1"></a>curl -i http://localhost:5000/responses/array
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-35-1">1</a></span>
+<span class="normal"><a href="#__codelineno-35-2">2</a></span>
+<span class="normal"><a href="#__codelineno-35-3">3</a></span>
+<span class="normal"><a href="#__codelineno-35-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-35-2" name="__codelineno-35-2"></a>Content-Type: application/json; charset=utf-8
+<a id="__codelineno-35-3" name="__codelineno-35-3"></a>
+<a id="__codelineno-35-4" name="__codelineno-35-4"></a>["Mme","Melle","Mr"]
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-36-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1"></a>curl -i http://localhost:5000/responses/created
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-37-1">1</a></span>
+<span class="normal"><a href="#__codelineno-37-2">2</a></span>
+<span class="normal"><a href="#__codelineno-37-3">3</a></span>
+<span class="normal"><a href="#__codelineno-37-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1"></a>HTTP/1.1 201 Created
+<a id="__codelineno-37-2" name="__codelineno-37-2"></a>Content-Type: application/json; charset=utf-8
+<a id="__codelineno-37-3" name="__codelineno-37-3"></a>
+<a id="__codelineno-37-4" name="__codelineno-37-4"></a>{"message":"resource created"}
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-38-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1"></a>curl -i http://localhost:5000/responses/empty
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-39-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1"></a>HTTP/1.1 204 No Content
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-40-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1"></a>curl -i http://localhost:5000/responses/task
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-41-1">1</a></span>
+<span class="normal"><a href="#__codelineno-41-2">2</a></span>
+<span class="normal"><a href="#__codelineno-41-3">3</a></span>
+<span class="normal"><a href="#__codelineno-41-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-41-2" name="__codelineno-41-2"></a>Content-Type: application/json; charset=utf-8
+<a id="__codelineno-41-3" name="__codelineno-41-3"></a>
+<a id="__codelineno-41-4" name="__codelineno-41-4"></a>{"wait":"514 ms"}
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-42-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1"></a>curl -i http://localhost:5000/responses/not-found
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-43-1">1</a></span>
+<span class="normal"><a href="#__codelineno-43-2">2</a></span>
+<span class="normal"><a href="#__codelineno-43-3">3</a></span>
+<span class="normal"><a href="#__codelineno-43-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1"></a>HTTP/1.1 404 Not Found
+<a id="__codelineno-43-2" name="__codelineno-43-2"></a>Content-Type: application/json; charset=utf-8
+<a id="__codelineno-43-3" name="__codelineno-43-3"></a>
+<a id="__codelineno-43-4" name="__codelineno-43-4"></a>{"message":"This resource does not exist"}
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-44-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1"></a>curl -i http://localhost:5000/responses/exception
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-45-1">1</a></span>
+<span class="normal"><a href="#__codelineno-45-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1"></a>HTTP/1.1 500 Internal Server Error
+<a id="__codelineno-45-2" name="__codelineno-45-2"></a>Content-Length: 0
+</code></pre></div></td></tr></table></div>
+<p>Bij deze exception geeft het antwoord geen informatie over de fout: de details zouden een aanvaller kunnen helpen. Ze worden gelogd in de serverconsole (we geven hier alleen het begin weer):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-46-1">1</a></span>
+<span class="normal"><a href="#__codelineno-46-2">2</a></span>
+<span class="normal"><a href="#__codelineno-46-3">3</a></span>
+<span class="normal"><a href="#__codelineno-46-4">4</a></span>
+<span class="normal"><a href="#__codelineno-46-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1"></a>fail: Microsoft.AspNetCore.Server.Kestrel[13]
+<a id="__codelineno-46-2" name="__codelineno-46-2"></a>      Connection id "0HNP6TN0D56ES", Request id "0HNP6TN0D56ES:00000001": An unhandled exception was thrown by the application.
+<a id="__codelineno-46-3" name="__codelineno-46-3"></a>      System.InvalidOperationException: An unexpected error
+<a id="__codelineno-46-4" name="__codelineno-46-4"></a>         at Example03.Controllers.ResponsesController.Exception() in ...\03-responses\Controllers\ResponsesController.cs:line 71
+<a id="__codelineno-46-5" name="__codelineno-46-5"></a>         ...
+</code></pre></div></td></tr></table></div>
+<p>In een browser is het verschil tussen <strong><em>[text/plain]</em></strong> en <strong><em>[text/html]</em></strong> zichtbaar:</p>
+<p><img src="images/10000000000002BE000000650BFFA9E4.png" width="428" height="62" style="width:11.322cm;height:1.63cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BE000000650BFFA9E4.png" /></p>
+<p><img src="images/10000000000002BE0000006BB0E128E5.png" width="428" height="65" style="width:11.322cm;height:1.727cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BE0000006BB0E128E5.png" /></p>
+<h2 id="24-voorbeeld-04-omleidingen">2.4. <span style="color: #2e74b5">Voorbeeld 04: omleidingen</span></h2>
+<p>Een actie kan antwoorden met een omleiding: een statuscode 301 of 302 en een header <strong><em>[Location]</em></strong> die de browser vertelt welke URL hij vervolgens moet opvragen. De browser vraagt die onmiddellijk op, zonder tussenkomst van de gebruiker. Omleidingen komen overal voor in een webapplicatie: na het succesvol verzenden van een formulier, na het inloggen, na het wijzigen van de taal...</p>
+<p>Het bestand <strong><em>[Controllers/RedirectsController.cs]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-47-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-47-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-47-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-47-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-47-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-47-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-47-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-47-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-47-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-47-10">10</a></span>
+<span class="normal"><a href="#__codelineno-47-11">11</a></span>
+<span class="normal"><a href="#__codelineno-47-12">12</a></span>
+<span class="normal"><a href="#__codelineno-47-13">13</a></span>
+<span class="normal"><a href="#__codelineno-47-14">14</a></span>
+<span class="normal"><a href="#__codelineno-47-15">15</a></span>
+<span class="normal"><a href="#__codelineno-47-16">16</a></span>
+<span class="normal"><a href="#__codelineno-47-17">17</a></span>
+<span class="normal"><a href="#__codelineno-47-18">18</a></span>
+<span class="normal"><a href="#__codelineno-47-19">19</a></span>
+<span class="normal"><a href="#__codelineno-47-20">20</a></span>
+<span class="normal"><a href="#__codelineno-47-21">21</a></span>
+<span class="normal"><a href="#__codelineno-47-22">22</a></span>
+<span class="normal"><a href="#__codelineno-47-23">23</a></span>
+<span class="normal"><a href="#__codelineno-47-24">24</a></span>
+<span class="normal"><a href="#__codelineno-47-25">25</a></span>
+<span class="normal"><a href="#__codelineno-47-26">26</a></span>
+<span class="normal"><a href="#__codelineno-47-27">27</a></span>
+<span class="normal"><a href="#__codelineno-47-28">28</a></span>
+<span class="normal"><a href="#__codelineno-47-29">29</a></span>
+<span class="normal"><a href="#__codelineno-47-30">30</a></span>
+<span class="normal"><a href="#__codelineno-47-31">31</a></span>
+<span class="normal"><a href="#__codelineno-47-32">32</a></span>
+<span class="normal"><a href="#__codelineno-47-33">33</a></span>
+<span class="normal"><a href="#__codelineno-47-34">34</a></span>
+<span class="normal"><a href="#__codelineno-47-35">35</a></span>
+<span class="normal"><a href="#__codelineno-47-36">36</a></span>
+<span class="normal"><a href="#__codelineno-47-37">37</a></span>
+<span class="normal"><a href="#__codelineno-47-38">38</a></span>
+<span class="normal"><a href="#__codelineno-47-39">39</a></span>
+<span class="normal"><a href="#__codelineno-47-40">40</a></span>
+<span class="normal"><a href="#__codelineno-47-41">41</a></span>
+<span class="normal"><a href="#__codelineno-47-42">42</a></span>
+<span class="normal"><a href="#__codelineno-47-43">43</a></span>
+<span class="normal"><a href="#__codelineno-47-44">44</a></span>
+<span class="normal"><a href="#__codelineno-47-45">45</a></span>
+<span class="normal"><a href="#__codelineno-47-46">46</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.AspNetCore.Mvc</span><span class="p">;</span>
+<a id="__codelineno-47-2" name="__codelineno-47-2"></a>
+<a id="__codelineno-47-3" name="__codelineno-47-3"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Example04.Controllers</span><span class="p">;</span>
+<a id="__codelineno-47-4" name="__codelineno-47-4"></a>
+<a id="__codelineno-47-5" name="__codelineno-47-5"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">RedirectsController</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Controller</span>
+<a id="__codelineno-47-6" name="__codelineno-47-6"></a><span class="p">{</span>
+<a id="__codelineno-47-7" name="__codelineno-47-7"></a><span class="w">    </span><span class="c1">// permanente omleiding (301): de pagina heeft permanent een ander adres</span>
+<a id="__codelineno-47-8" name="__codelineno-47-8"></a><span class="w">    </span><span class="na">[HttpGet("old")]</span>
+<a id="__codelineno-47-9" name="__codelineno-47-9"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IActionResult</span><span class="w"> </span><span class="nf">OldPage</span><span class="p">()</span>
+<a id="__codelineno-47-10" name="__codelineno-47-10"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-47-11" name="__codelineno-47-11"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nf">RedirectPermanent</span><span class="p">(</span><span class="s">"/new"</span><span class="p">);</span>
+<a id="__codelineno-47-12" name="__codelineno-47-12"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-47-13" name="__codelineno-47-13"></a>
+<a id="__codelineno-47-14" name="__codelineno-47-14"></a><span class="w">    </span><span class="na">[HttpGet("new")]</span>
+<a id="__codelineno-47-15" name="__codelineno-47-15"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">NewPage</span><span class="p">()</span>
+<a id="__codelineno-47-16" name="__codelineno-47-16"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-47-17" name="__codelineno-47-17"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"You are on the [new] page"</span><span class="p">;</span>
+<a id="__codelineno-47-18" name="__codelineno-47-18"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-47-19" name="__codelineno-47-19"></a>
+<a id="__codelineno-47-20" name="__codelineno-47-20"></a><span class="w">    </span><span class="c1">// tijdelijke omleiding (302), naar een berekend adres</span>
+<a id="__codelineno-47-21" name="__codelineno-47-21"></a><span class="w">    </span><span class="na">[HttpGet("go/{destination}")]</span>
+<a id="__codelineno-47-22" name="__codelineno-47-22"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IActionResult</span><span class="w"> </span><span class="nf">Go</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">destination</span><span class="p">)</span>
+<a id="__codelineno-47-23" name="__codelineno-47-23"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-47-24" name="__codelineno-47-24"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nf">Redirect</span><span class="p">(</span><span class="s">$"/page/{destination}"</span><span class="p">);</span>
+<a id="__codelineno-47-25" name="__codelineno-47-25"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-47-26" name="__codelineno-47-26"></a>
+<a id="__codelineno-47-27" name="__codelineno-47-27"></a><span class="w">    </span><span class="c1">// omleiding naar een ACTIE: ASP.NET bouwt de URL zelf</span>
+<a id="__codelineno-47-28" name="__codelineno-47-28"></a><span class="w">    </span><span class="na">[HttpGet("to-action/{destination}")]</span>
+<a id="__codelineno-47-29" name="__codelineno-47-29"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IActionResult</span><span class="w"> </span><span class="nf">ToAction</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">destination</span><span class="p">)</span>
+<a id="__codelineno-47-30" name="__codelineno-47-30"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-47-31" name="__codelineno-47-31"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nf">RedirectToAction</span><span class="p">(</span><span class="k">nameof</span><span class="p">(</span><span class="n">Page</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">destination</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-47-32" name="__codelineno-47-32"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-47-33" name="__codelineno-47-33"></a>
+<a id="__codelineno-47-34" name="__codelineno-47-34"></a><span class="w">    </span><span class="na">[HttpGet("page/{name}")]</span>
+<a id="__codelineno-47-35" name="__codelineno-47-35"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Page</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+<a id="__codelineno-47-36" name="__codelineno-47-36"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-47-37" name="__codelineno-47-37"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">$"You are on the [{name}] page"</span><span class="p">;</span>
+<a id="__codelineno-47-38" name="__codelineno-47-38"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-47-39" name="__codelineno-47-39"></a>
+<a id="__codelineno-47-40" name="__codelineno-47-40"></a><span class="w">    </span><span class="c1">// omleiding naar een andere site</span>
+<a id="__codelineno-47-41" name="__codelineno-47-41"></a><span class="w">    </span><span class="na">[HttpGet("documentation")]</span>
+<a id="__codelineno-47-42" name="__codelineno-47-42"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IActionResult</span><span class="w"> </span><span class="nf">Documentation</span><span class="p">()</span>
+<a id="__codelineno-47-43" name="__codelineno-47-43"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-47-44" name="__codelineno-47-44"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nf">Redirect</span><span class="p">(</span><span class="s">"https://learn.microsoft.com/aspnet/core"</span><span class="p">);</span>
+<a id="__codelineno-47-45" name="__codelineno-47-45"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-47-46" name="__codelineno-47-46"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code toelichten:</p>
+<ul>
+<li>regels 9–11: <strong><em>[RedirectPermanent(url)]</em></strong> genereert een permanente omleiding (statuscode 301, <em>[Moved Permanently]</em>): het adres van de pagina is blijvend gewijzigd. Browsers en zoekmachines kunnen het nieuwe adres cachen;</li>
+<li>regels 22–24: <strong><em>[Redirect(url)]</em></strong> genereert een tijdelijke omleiding (statuscode 302, <em>[Found]</em>), hier naar een berekend adres. <strong><em>[$&quot;/page/{destination}&quot;]</em></strong> is een <strong>geïnterpoleerde string</strong>: de expressie tussen accolades wordt vervangen door de waarde ervan;</li>
+<li>regels 29–31: <strong><em>[RedirectToAction(action, values)]</em></strong> leidt om naar een <strong>actie</strong>, niet naar een URL: <em>[ASP.NET Core]</em> genereert zelf de URL van de actie <strong><em>[Page]</em></strong> op basis van de route ([page/{name}]) en de opgegeven waarden ([name = destination]). Als het pad van de actie ooit verandert, verandert de omleiding mee. <strong><em>[nameof(Page)]</em></strong> geeft de naam van de methode terug (<strong><em>[&quot;Page&quot;]</em></strong>): een typefout leidt tot een compilatiefout, wat bij een met de hand geschreven string niet het geval is;</li>
+<li>regels 42–44: u kunt ook omleiden naar een andere site.</li>
+</ul>
+<p><em>[curl]</em> toont de omleiding zonder die te volgen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-48-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1"></a>curl -i http://localhost:5000/old
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-49-1">1</a></span>
+<span class="normal"><a href="#__codelineno-49-2">2</a></span>
+<span class="normal"><a href="#__codelineno-49-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1"></a>HTTP/1.1 301 Moved Permanently
+<a id="__codelineno-49-2" name="__codelineno-49-2"></a>Content-Length: 0
+<a id="__codelineno-49-3" name="__codelineno-49-3"></a>Location: /new
+</code></pre></div></td></tr></table></div>
+<p>Met de optie <strong><em>[-L]</em></strong> volgt <em>[curl]</em> de omleiding, net zoals een browser zou doen. We zien dan de twee opeenvolgende antwoorden:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-50-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1"></a>curl -i -L http://localhost:5000/old
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-51-1">1</a></span>
+<span class="normal"><a href="#__codelineno-51-2">2</a></span>
+<span class="normal"><a href="#__codelineno-51-3">3</a></span>
+<span class="normal"><a href="#__codelineno-51-4">4</a></span>
+<span class="normal"><a href="#__codelineno-51-5">5</a></span>
+<span class="normal"><a href="#__codelineno-51-6">6</a></span>
+<span class="normal"><a href="#__codelineno-51-7">7</a></span>
+<span class="normal"><a href="#__codelineno-51-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1"></a>HTTP/1.1 301 Moved Permanently
+<a id="__codelineno-51-2" name="__codelineno-51-2"></a>Content-Length: 0
+<a id="__codelineno-51-3" name="__codelineno-51-3"></a>Location: /new
+<a id="__codelineno-51-4" name="__codelineno-51-4"></a>
+<a id="__codelineno-51-5" name="__codelineno-51-5"></a>HTTP/1.1 200 OK
+<a id="__codelineno-51-6" name="__codelineno-51-6"></a>Content-Type: text/plain; charset=utf-8
+<a id="__codelineno-51-7" name="__codelineno-51-7"></a>
+<a id="__codelineno-51-8" name="__codelineno-51-8"></a>You are on the [new] page
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-52-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1"></a>curl -i http://localhost:5000/go/contact
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-53-1">1</a></span>
+<span class="normal"><a href="#__codelineno-53-2">2</a></span>
+<span class="normal"><a href="#__codelineno-53-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1"></a>HTTP/1.1 302 Found
+<a id="__codelineno-53-2" name="__codelineno-53-2"></a>Content-Length: 0
+<a id="__codelineno-53-3" name="__codelineno-53-3"></a>Location: /page/contact
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-54-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1"></a>curl -i http://localhost:5000/to-action/contact
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-55-1">1</a></span>
+<span class="normal"><a href="#__codelineno-55-2">2</a></span>
+<span class="normal"><a href="#__codelineno-55-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1"></a>HTTP/1.1 302 Found
+<a id="__codelineno-55-2" name="__codelineno-55-2"></a>Content-Length: 0
+<a id="__codelineno-55-3" name="__codelineno-55-3"></a>Location: /page/contact
+</code></pre></div></td></tr></table></div>
+<p>Beide acties leiden tot dezelfde omleiding: de ene met een met de hand geschreven URL, de andere met een URL die door <em>[ASP.NET Core]</em> is gegenereerd. In de browser is alleen de uiteindelijke pagina zichtbaar; de adresbalk toont de nieuwe URL:</p>
+<p><img src="images/10000000000002BE000000651F730B92.png" width="428" height="62" style="width:11.322cm;height:1.63cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002BE000000651F730B92.png" /></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-56-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1"></a>curl -i http://localhost:5000/documentation
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-57-1">1</a></span>
+<span class="normal"><a href="#__codelineno-57-2">2</a></span>
+<span class="normal"><a href="#__codelineno-57-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1"></a>HTTP/1.1 302 Found
+<a id="__codelineno-57-2" name="__codelineno-57-2"></a>Content-Length: 0
+<a id="__codelineno-57-3" name="__codelineno-57-3"></a>Location: https://learn.microsoft.com/aspnet/core
+</code></pre></div></td></tr></table></div>
+<h2 id="25-voorbeeld-05-de-objecten-request-en-response">2.5. <span style="color: #2e74b5">Voorbeeld 05: de objecten Request en Response</span></h2>
+<p>Elke aanvraag wordt voorgesteld door een object <strong><em>[HttpContext]</em></strong>, dat de aanvraag (<strong><em>[Request]</em></strong>) en het antwoord dat op dat moment wordt gegenereerd (<strong><em>[Response]</em></strong>) bevat. Een actie heeft er rechtstreeks toegang toe via de eigenschappen <strong><em>[HttpContext]</em></strong>, <strong><em>[Request]</em></strong> en <strong><em>[Response]</em></strong> van de klasse <strong><em>[Controller]</em></strong>. Dat is soms nodig, en we doen het in de casus (bijvoorbeeld om een cookie te lezen of te plaatsen), maar u moet weten wat u doet.</p>
+<p>Het bestand <strong><em>[Controllers/HttpController.cs]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-58-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-58-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-58-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-58-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-58-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-58-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-58-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-58-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-58-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-58-10">10</a></span>
+<span class="normal"><a href="#__codelineno-58-11">11</a></span>
+<span class="normal"><a href="#__codelineno-58-12">12</a></span>
+<span class="normal"><a href="#__codelineno-58-13">13</a></span>
+<span class="normal"><a href="#__codelineno-58-14">14</a></span>
+<span class="normal"><a href="#__codelineno-58-15">15</a></span>
+<span class="normal"><a href="#__codelineno-58-16">16</a></span>
+<span class="normal"><a href="#__codelineno-58-17">17</a></span>
+<span class="normal"><a href="#__codelineno-58-18">18</a></span>
+<span class="normal"><a href="#__codelineno-58-19">19</a></span>
+<span class="normal"><a href="#__codelineno-58-20">20</a></span>
+<span class="normal"><a href="#__codelineno-58-21">21</a></span>
+<span class="normal"><a href="#__codelineno-58-22">22</a></span>
+<span class="normal"><a href="#__codelineno-58-23">23</a></span>
+<span class="normal"><a href="#__codelineno-58-24">24</a></span>
+<span class="normal"><a href="#__codelineno-58-25">25</a></span>
+<span class="normal"><a href="#__codelineno-58-26">26</a></span>
+<span class="normal"><a href="#__codelineno-58-27">27</a></span>
+<span class="normal"><a href="#__codelineno-58-28">28</a></span>
+<span class="normal"><a href="#__codelineno-58-29">29</a></span>
+<span class="normal"><a href="#__codelineno-58-30">30</a></span>
+<span class="normal"><a href="#__codelineno-58-31">31</a></span>
+<span class="normal"><a href="#__codelineno-58-32">32</a></span>
+<span class="normal"><a href="#__codelineno-58-33">33</a></span>
+<span class="normal"><a href="#__codelineno-58-34">34</a></span>
+<span class="normal"><a href="#__codelineno-58-35">35</a></span>
+<span class="normal"><a href="#__codelineno-58-36">36</a></span>
+<span class="normal"><a href="#__codelineno-58-37">37</a></span>
+<span class="normal"><a href="#__codelineno-58-38">38</a></span>
+<span class="normal"><a href="#__codelineno-58-39">39</a></span>
+<span class="normal"><a href="#__codelineno-58-40">40</a></span>
+<span class="normal"><a href="#__codelineno-58-41">41</a></span>
+<span class="normal"><a href="#__codelineno-58-42">42</a></span>
+<span class="normal"><a href="#__codelineno-58-43">43</a></span>
+<span class="normal"><a href="#__codelineno-58-44">44</a></span>
+<span class="normal"><a href="#__codelineno-58-45">45</a></span>
+<span class="normal"><a href="#__codelineno-58-46">46</a></span>
+<span class="normal"><a href="#__codelineno-58-47">47</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.AspNetCore.Mvc</span><span class="p">;</span>
+<a id="__codelineno-58-2" name="__codelineno-58-2"></a>
+<a id="__codelineno-58-3" name="__codelineno-58-3"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Example05.Controllers</span><span class="p">;</span>
+<a id="__codelineno-58-4" name="__codelineno-58-4"></a>
+<a id="__codelineno-58-5" name="__codelineno-58-5"></a><span class="na">[Route("http")]</span>
+<a id="__codelineno-58-6" name="__codelineno-58-6"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">HttpController</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Controller</span>
+<a id="__codelineno-58-7" name="__codelineno-58-7"></a><span class="p">{</span>
+<a id="__codelineno-58-8" name="__codelineno-58-8"></a><span class="w">    </span><span class="c1">// het verzoek: methode, pad, parameters, headers...</span>
+<a id="__codelineno-58-9" name="__codelineno-58-9"></a><span class="w">    </span><span class="na">[HttpGet("request")]</span>
+<a id="__codelineno-58-10" name="__codelineno-58-10"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">object</span><span class="w"> </span><span class="nf">RequestInfo</span><span class="p">()</span>
+<a id="__codelineno-58-11" name="__codelineno-58-11"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-58-12" name="__codelineno-58-12"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span>
+<a id="__codelineno-58-13" name="__codelineno-58-13"></a><span class="w">        </span><span class="p">{</span>
+<a id="__codelineno-58-14" name="__codelineno-58-14"></a><span class="w">            </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Request</span><span class="p">.</span><span class="n">Method</span><span class="p">,</span>
+<a id="__codelineno-58-15" name="__codelineno-58-15"></a><span class="w">            </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Request</span><span class="p">.</span><span class="n">Path</span><span class="p">.</span><span class="n">Value</span><span class="p">,</span>
+<a id="__codelineno-58-16" name="__codelineno-58-16"></a><span class="w">            </span><span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Request</span><span class="p">.</span><span class="n">QueryString</span><span class="p">.</span><span class="n">Value</span><span class="p">,</span>
+<a id="__codelineno-58-17" name="__codelineno-58-17"></a><span class="w">            </span><span class="n">browser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Request</span><span class="p">.</span><span class="n">Headers</span><span class="p">.</span><span class="n">UserAgent</span><span class="p">.</span><span class="n">ToString</span><span class="p">(),</span>
+<a id="__codelineno-58-18" name="__codelineno-58-18"></a><span class="w">            </span><span class="n">ip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpContext</span><span class="p">.</span><span class="n">Connection</span><span class="p">.</span><span class="n">RemoteIpAddress</span><span class="o">?.</span><span class="n">ToString</span><span class="p">(),</span>
+<a id="__codelineno-58-19" name="__codelineno-58-19"></a><span class="w">        </span><span class="p">};</span>
+<a id="__codelineno-58-20" name="__codelineno-58-20"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-58-21" name="__codelineno-58-21"></a>
+<a id="__codelineno-58-22" name="__codelineno-58-22"></a><span class="w">    </span><span class="c1">// het antwoord: we voegen er een header aan toe, daarna geeft de actie haar waarde gewoon terug</span>
+<a id="__codelineno-58-23" name="__codelineno-58-23"></a><span class="w">    </span><span class="na">[HttpGet("header")]</span>
+<a id="__codelineno-58-24" name="__codelineno-58-24"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Header</span><span class="p">()</span>
+<a id="__codelineno-58-25" name="__codelineno-58-25"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-58-26" name="__codelineno-58-26"></a><span class="w">        </span><span class="n">Response</span><span class="p">.</span><span class="n">Headers</span><span class="p">[</span><span class="s">"X-Example"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"05-httpcontext"</span><span class="p">;</span>
+<a id="__codelineno-58-27" name="__codelineno-58-27"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"Response with an added header"</span><span class="p">;</span>
+<a id="__codelineno-58-28" name="__codelineno-58-28"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-58-29" name="__codelineno-58-29"></a>
+<a id="__codelineno-58-30" name="__codelineno-58-30"></a><span class="w">    </span><span class="c1">// het antwoord "met de hand" geschreven: code, type, daarna de body</span>
+<a id="__codelineno-58-31" name="__codelineno-58-31"></a><span class="w">    </span><span class="na">[HttpGet("response")]</span>
+<a id="__codelineno-58-32" name="__codelineno-58-32"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="nf">ResponseByHand</span><span class="p">()</span>
+<a id="__codelineno-58-33" name="__codelineno-58-33"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-58-34" name="__codelineno-58-34"></a><span class="w">        </span><span class="n">Response</span><span class="p">.</span><span class="n">StatusCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="p">;</span>
+<a id="__codelineno-58-35" name="__codelineno-58-35"></a><span class="w">        </span><span class="n">Response</span><span class="p">.</span><span class="n">ContentType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"text/plain; charset=utf-8"</span><span class="p">;</span>
+<a id="__codelineno-58-36" name="__codelineno-58-36"></a><span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="n">Response</span><span class="p">.</span><span class="n">WriteAsync</span><span class="p">(</span><span class="s">"Response written by [Response.WriteAsync]"</span><span class="p">);</span>
+<a id="__codelineno-58-37" name="__codelineno-58-37"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-58-38" name="__codelineno-58-38"></a>
+<a id="__codelineno-58-39" name="__codelineno-58-39"></a><span class="w">    </span><span class="c1">// FOUT die u niet moet maken: het antwoord schrijven en DAARNA een resultaat teruggeven</span>
+<a id="__codelineno-58-40" name="__codelineno-58-40"></a><span class="w">    </span><span class="na">[HttpGet("double")]</span>
+<a id="__codelineno-58-41" name="__codelineno-58-41"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">IActionResult</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Double</span><span class="p">()</span>
+<a id="__codelineno-58-42" name="__codelineno-58-42"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-58-43" name="__codelineno-58-43"></a><span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="n">Response</span><span class="p">.</span><span class="n">WriteAsync</span><span class="p">(</span><span class="s">"Start of the response... "</span><span class="p">);</span>
+<a id="__codelineno-58-44" name="__codelineno-58-44"></a><span class="w">        </span><span class="c1">// het antwoord is al vertrokken: de code en de headers kunnen niet meer wijzigen</span>
+<a id="__codelineno-58-45" name="__codelineno-58-45"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nf">NotFound</span><span class="p">();</span>
+<a id="__codelineno-58-46" name="__codelineno-58-46"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-58-47" name="__codelineno-58-47"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code toelichten:</p>
+<ul>
+<li>regels 10–18: de aanvraag: de HTTP-methode (<strong><em>[Request.Method]</em></strong>), het pad (<strong><em>[Request.Path]</em></strong>), de parameters van de URL (<strong><em>[Request.QueryString]</em></strong>), de headers (<strong><em>[Request.Headers]</em></strong>) en, via <strong><em>[HttpContext.Connection]</em></strong>, het adres (IP) van de client. <strong><em>[?.]</em></strong> is de „null-conditionele” operator: als <strong><em>[RemoteIpAddress]</em></strong> gelijk is aan <strong><em>[null]</em></strong>, levert de expressie <strong><em>[null]</em></strong> op in plaats van een fout te veroorzaken;</li>
+<li>regels 24–27: de actie voegt een header toe aan het antwoord en geeft vervolgens gewoon de waarde ervan terug, die <em>[ASP.NET Core]</em> verstuurt. Dit is het meest voorkomende gebruik van <strong><em>[Response]</em></strong>;</li>
+<li>regels 32–36: de actie schrijft het antwoord zelf, namelijk statuscode, type en vervolgens de body, met <strong><em>[Response.WriteAsync]</em></strong>. Ze geeft niets terug (<strong><em>[Task]</em></strong>, niet <strong><em>[Task&lt;T&gt;]</em></strong>);</li>
+<li>regels 41–45: de fout die u moet vermijden: een deel van het antwoord schrijven <strong>en daarna</strong> een resultaat teruggeven. Zodra de eerste bytes van de body naar de browser zijn gestuurd, kunnen de statuscode en de headers, die vóór de body zijn verzonden, niet meer worden gewijzigd.</li>
+</ul>
+<p>De verkregen antwoorden:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-59-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1"></a>curl -i -A "Mozilla/5.0 (example)" "http://localhost:5000/http/request?name=martin"
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-60-1">1</a></span>
+<span class="normal"><a href="#__codelineno-60-2">2</a></span>
+<span class="normal"><a href="#__codelineno-60-3">3</a></span>
+<span class="normal"><a href="#__codelineno-60-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-60-1" name="__codelineno-60-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-60-2" name="__codelineno-60-2"></a>Content-Type: application/json; charset=utf-8
+<a id="__codelineno-60-3" name="__codelineno-60-3"></a>
+<a id="__codelineno-60-4" name="__codelineno-60-4"></a>{"method":"GET","path":"/http/request","parameters":"?name=martin","browser":"Mozilla/5.0 (example)","ip":"127.0.0.1"}
+</code></pre></div></td></tr></table></div>
+<p>(De optie <strong><em>[-A]</em></strong> van <em>[curl]</em> stelt de header <strong><em>[User-Agent]</em></strong> in, die de browser identificeert)</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-61-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1"></a>curl -i http://localhost:5000/http/header
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-62-1">1</a></span>
+<span class="normal"><a href="#__codelineno-62-2">2</a></span>
+<span class="normal"><a href="#__codelineno-62-3">3</a></span>
+<span class="normal"><a href="#__codelineno-62-4">4</a></span>
+<span class="normal"><a href="#__codelineno-62-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-62-2" name="__codelineno-62-2"></a>Content-Type: text/plain; charset=utf-8
+<a id="__codelineno-62-3" name="__codelineno-62-3"></a>X-Example: 05-httpcontext
+<a id="__codelineno-62-4" name="__codelineno-62-4"></a>
+<a id="__codelineno-62-5" name="__codelineno-62-5"></a>Response with an added header
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-63-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-63-1" name="__codelineno-63-1"></a>curl -i http://localhost:5000/http/response
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-64-1">1</a></span>
+<span class="normal"><a href="#__codelineno-64-2">2</a></span>
+<span class="normal"><a href="#__codelineno-64-3">3</a></span>
+<span class="normal"><a href="#__codelineno-64-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-64-1" name="__codelineno-64-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-64-2" name="__codelineno-64-2"></a>Content-Type: text/plain; charset=utf-8
+<a id="__codelineno-64-3" name="__codelineno-64-3"></a>
+<a id="__codelineno-64-4" name="__codelineno-64-4"></a>Response written by [Response.WriteAsync]
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-65-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-65-1" name="__codelineno-65-1"></a>curl -i http://localhost:5000/http/double
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-66-1">1</a></span>
+<span class="normal"><a href="#__codelineno-66-2">2</a></span>
+<span class="normal"><a href="#__codelineno-66-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-66-1" name="__codelineno-66-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-66-2" name="__codelineno-66-2"></a>
+<a id="__codelineno-66-3" name="__codelineno-66-3"></a>Start of the response... 
+</code></pre></div></td></tr></table></div>
+<p>Bij de laatste actie ontvangt de browser statuscode 200 en het begin van het antwoord, in plaats van de gevraagde 404. De serverconsole meldt de fout:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-67-1">1</a></span>
+<span class="normal"><a href="#__codelineno-67-2">2</a></span>
+<span class="normal"><a href="#__codelineno-67-3">3</a></span>
+<span class="normal"><a href="#__codelineno-67-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-67-1" name="__codelineno-67-1"></a>fail: Microsoft.AspNetCore.Server.Kestrel[13]
+<a id="__codelineno-67-2" name="__codelineno-67-2"></a>      Connection id "0HNP6TN1VG5OL", Request id "0HNP6TN1VG5OL:00000001": An unhandled exception was thrown by the application.
+<a id="__codelineno-67-3" name="__codelineno-67-3"></a>      System.InvalidOperationException: StatusCode cannot be set because the response has already started.
+<a id="__codelineno-67-4" name="__codelineno-67-4"></a>      ...
+</code></pre></div></td></tr></table></div>
+<p>In de rest van het document geven de acties vrijwel altijd een resultaat terug (<strong><em>[IActionResult]</em></strong>) en laten ze <em>[ASP.NET Core]</em> het antwoord schrijven. <strong><em>[Request]</em></strong> en <strong><em>[Response]</em></strong> worden alleen gebruikt om de aanvraag te lezen en cookies te plaatsen.</p>
+<h2 id="26-voorbeeld-06-services-en-dependency-injection">2.6. <span style="color: #2e74b5">Voorbeeld 06: services en dependency injection</span></h2>
+<p>Controllers horen geen toepassingslogica te bevatten; ze delegeren die aan <strong>services</strong>. Een service is een gewoon object dat <em>[ASP.NET Core]</em> aanmaakt en levert aan de klassen die het nodig hebben: dit is <strong>dependency injection</strong>. Voorbeeld 06 verdeelt een kleine applicatie in twee delen: producten en klanten:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-68-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-68-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-68-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-68-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-68-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-68-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-68-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-68-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-68-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-68-10">10</a></span>
+<span class="normal"><a href="#__codelineno-68-11">11</a></span>
+<span class="normal"><a href="#__codelineno-68-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-68-1" name="__codelineno-68-1"></a>06-services/
+<a id="__codelineno-68-2" name="__codelineno-68-2"></a>├── Clients/
+<a id="__codelineno-68-3" name="__codelineno-68-3"></a>│   └── ClientsController.cs
+<a id="__codelineno-68-4" name="__codelineno-68-4"></a>├── Products/
+<a id="__codelineno-68-5" name="__codelineno-68-5"></a>│   ├── IProductsService.cs
+<a id="__codelineno-68-6" name="__codelineno-68-6"></a>│   ├── Product.cs
+<a id="__codelineno-68-7" name="__codelineno-68-7"></a>│   ├── ProductsController.cs
+<a id="__codelineno-68-8" name="__codelineno-68-8"></a>│   ├── ProductsExtensions.cs
+<a id="__codelineno-68-9" name="__codelineno-68-9"></a>│   └── ProductsService.cs
+<a id="__codelineno-68-10" name="__codelineno-68-10"></a>├── appsettings.json
+<a id="__codelineno-68-11" name="__codelineno-68-11"></a>├── Example06.csproj
+<a id="__codelineno-68-12" name="__codelineno-68-12"></a>└── Program.cs
+</code></pre></div></td></tr></table></div>
+<h3 id="261-het-product">2.6.1. <span style="color: #1f4d78">Het product</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-69-1">1</a></span>
+<span class="normal"><a href="#__codelineno-69-2">2</a></span>
+<span class="normal"><a href="#__codelineno-69-3">3</a></span>
+<span class="normal"><a href="#__codelineno-69-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Example06.Products</span><span class="p">;</span>
+<a id="__codelineno-69-2" name="__codelineno-69-2"></a>
+<a id="__codelineno-69-3" name="__codelineno-69-3"></a><span class="c1">// een "record": een dataklasse waarvan de eigenschappen door de constructor worden ingesteld</span>
+<a id="__codelineno-69-4" name="__codelineno-69-4"></a><span class="k">public</span><span class="w"> </span><span class="k">record</span><span class="w"> </span><span class="nf">Product</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="kt">decimal</span><span class="w"> </span><span class="n">Price</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Een <strong>record</strong>: een dataklasse die in één regel wordt gedeclareerd. De compiler maakt de eigenschappen <strong><em>[Id], [Name] en [Price]</em></strong>, een constructor die ze initialiseert en hulpmethoden (vergelijking, weergave). Het type <strong><em>[decimal]</em></strong> stelt bedragen voor zonder afrondingsfouten.</p>
+<h3 id="262-het-contract-van-de-service-iproductsservice">2.6.2. <span style="color: #1f4d78">Het contract van de service: IProductsService</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-70-1">1</a></span>
+<span class="normal"><a href="#__codelineno-70-2">2</a></span>
+<span class="normal"><a href="#__codelineno-70-3">3</a></span>
+<span class="normal"><a href="#__codelineno-70-4">4</a></span>
+<span class="normal"><a href="#__codelineno-70-5">5</a></span>
+<span class="normal"><a href="#__codelineno-70-6">6</a></span>
+<span class="normal"><a href="#__codelineno-70-7">7</a></span>
+<span class="normal"><a href="#__codelineno-70-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-70-1" name="__codelineno-70-1"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Example06.Products</span><span class="p">;</span>
+<a id="__codelineno-70-2" name="__codelineno-70-2"></a>
+<a id="__codelineno-70-3" name="__codelineno-70-3"></a><span class="c1">// het CONTRACT van de service: wat hij kan, zonder te zeggen hoe</span>
+<a id="__codelineno-70-4" name="__codelineno-70-4"></a><span class="k">public</span><span class="w"> </span><span class="k">interface</span><span class="w"> </span><span class="n">IProductsService</span>
+<a id="__codelineno-70-5" name="__codelineno-70-5"></a><span class="p">{</span>
+<a id="__codelineno-70-6" name="__codelineno-70-6"></a><span class="w">    </span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">Product</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FindAll</span><span class="p">();</span>
+<a id="__codelineno-70-7" name="__codelineno-70-7"></a><span class="w">    </span><span class="n">Product</span><span class="o">?</span><span class="w"> </span><span class="n">FindById</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<a id="__codelineno-70-8" name="__codelineno-70-8"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regel 4: een <strong>interface</strong> beschrijft wat de service kan doen, zonder aan te geven hoe. Klassen die de service gebruiken, kennen alleen deze interface;</li>
+<li>regel 6: <strong><em>[IReadOnlyList&lt;Product&gt;]</em></strong>: een lijst die de aanroeper kan lezen maar niet kan wijzigen;</li>
+<li>regel 7: <strong><em>[Product?]</em></strong>: een product, of <strong><em>[null]</em></strong> als geen enkel product deze identificatiecode heeft (zie <strong><em>[Nullable]</em></strong> in de inleiding).</li>
+</ul>
+<h3 id="263-de-implementatie-productsservice">2.6.3. <span style="color: #1f4d78">De implementatie: ProductsService</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-71-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-71-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-71-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-71-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-71-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-71-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-71-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-71-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-71-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-71-10">10</a></span>
+<span class="normal"><a href="#__codelineno-71-11">11</a></span>
+<span class="normal"><a href="#__codelineno-71-12">12</a></span>
+<span class="normal"><a href="#__codelineno-71-13">13</a></span>
+<span class="normal"><a href="#__codelineno-71-14">14</a></span>
+<span class="normal"><a href="#__codelineno-71-15">15</a></span>
+<span class="normal"><a href="#__codelineno-71-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-71-1" name="__codelineno-71-1"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Example06.Products</span><span class="p">;</span>
+<a id="__codelineno-71-2" name="__codelineno-71-2"></a>
+<a id="__codelineno-71-3" name="__codelineno-71-3"></a><span class="c1">// een IMPLEMENTATIE van het contract: hier gegevens in het geheugen</span>
+<a id="__codelineno-71-4" name="__codelineno-71-4"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ProductsService</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IProductsService</span>
+<a id="__codelineno-71-5" name="__codelineno-71-5"></a><span class="p">{</span>
+<a id="__codelineno-71-6" name="__codelineno-71-6"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Product</span><span class="o">&gt;</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="o">=</span>
+<a id="__codelineno-71-7" name="__codelineno-71-7"></a><span class="w">    </span><span class="na">[</span>
+<a id="__codelineno-71-8" name="__codelineno-71-8"></a><span class="na">        new Product(1, "pen", 1.5m),</span>
+<a id="__codelineno-71-9" name="__codelineno-71-9"></a><span class="na">        new Product(2, "notebook", 3.2m),</span>
+<a id="__codelineno-71-10" name="__codelineno-71-10"></a><span class="na">        new Product(3, "eraser", 0.8m),</span>
+<a id="__codelineno-71-11" name="__codelineno-71-11"></a><span class="na">    ]</span><span class="p">;</span>
+<a id="__codelineno-71-12" name="__codelineno-71-12"></a>
+<a id="__codelineno-71-13" name="__codelineno-71-13"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">Product</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FindAll</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">products</span><span class="p">;</span>
+<a id="__codelineno-71-14" name="__codelineno-71-14"></a>
+<a id="__codelineno-71-15" name="__codelineno-71-15"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">Product</span><span class="o">?</span><span class="w"> </span><span class="n">FindById</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">products</span><span class="p">.</span><span class="n">FirstOrDefault</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<a id="__codelineno-71-16" name="__codelineno-71-16"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regel 4: de klasse <strong>implementeert</strong> de interface: ze moet alle methoden ervan leveren;</li>
+<li>regels 6–11: de gegevens, hier in het geheugen, in een lijst die met een collection expression wordt geïnitialiseerd;</li>
+<li>regels 13–15: de twee methoden, geschreven met de syntaxis <strong><em>[=&gt;]</em></strong> (een methode waarvan de body uit één enkele expressie bestaat). <strong><em>[FirstOrDefault]</em></strong> (<em>[LINQ]</em>) geeft het eerste resultaat terug dat aan de voorwaarde voldoet, of <strong><em>[null]</em></strong> als er geen is.</li>
+</ul>
+<h3 id="264-de-controller-productscontroller">2.6.4. <span style="color: #1f4d78">De controller ProductsController</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-72-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-72-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-72-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-72-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-72-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-72-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-72-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-72-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-72-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-72-10">10</a></span>
+<span class="normal"><a href="#__codelineno-72-11">11</a></span>
+<span class="normal"><a href="#__codelineno-72-12">12</a></span>
+<span class="normal"><a href="#__codelineno-72-13">13</a></span>
+<span class="normal"><a href="#__codelineno-72-14">14</a></span>
+<span class="normal"><a href="#__codelineno-72-15">15</a></span>
+<span class="normal"><a href="#__codelineno-72-16">16</a></span>
+<span class="normal"><a href="#__codelineno-72-17">17</a></span>
+<span class="normal"><a href="#__codelineno-72-18">18</a></span>
+<span class="normal"><a href="#__codelineno-72-19">19</a></span>
+<span class="normal"><a href="#__codelineno-72-20">20</a></span>
+<span class="normal"><a href="#__codelineno-72-21">21</a></span>
+<span class="normal"><a href="#__codelineno-72-22">22</a></span>
+<span class="normal"><a href="#__codelineno-72-23">23</a></span>
+<span class="normal"><a href="#__codelineno-72-24">24</a></span>
+<span class="normal"><a href="#__codelineno-72-25">25</a></span>
+<span class="normal"><a href="#__codelineno-72-26">26</a></span>
+<span class="normal"><a href="#__codelineno-72-27">27</a></span>
+<span class="normal"><a href="#__codelineno-72-28">28</a></span>
+<span class="normal"><a href="#__codelineno-72-29">29</a></span>
+<span class="normal"><a href="#__codelineno-72-30">30</a></span>
+<span class="normal"><a href="#__codelineno-72-31">31</a></span>
+<span class="normal"><a href="#__codelineno-72-32">32</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-72-1" name="__codelineno-72-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.AspNetCore.Mvc</span><span class="p">;</span>
+<a id="__codelineno-72-2" name="__codelineno-72-2"></a>
+<a id="__codelineno-72-3" name="__codelineno-72-3"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Example06.Products</span><span class="p">;</span>
+<a id="__codelineno-72-4" name="__codelineno-72-4"></a>
+<a id="__codelineno-72-5" name="__codelineno-72-5"></a><span class="na">[Route("products")]</span>
+<a id="__codelineno-72-6" name="__codelineno-72-6"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ProductsController</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Controller</span>
+<a id="__codelineno-72-7" name="__codelineno-72-7"></a><span class="p">{</span>
+<a id="__codelineno-72-8" name="__codelineno-72-8"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IProductsService</span><span class="w"> </span><span class="n">productsService</span><span class="p">;</span>
+<a id="__codelineno-72-9" name="__codelineno-72-9"></a>
+<a id="__codelineno-72-10" name="__codelineno-72-10"></a><span class="w">    </span><span class="c1">// dependency injection: ASP.NET levert de implementatie van IProductsService</span>
+<a id="__codelineno-72-11" name="__codelineno-72-11"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">ProductsController</span><span class="p">(</span><span class="n">IProductsService</span><span class="w"> </span><span class="n">productsService</span><span class="p">)</span>
+<a id="__codelineno-72-12" name="__codelineno-72-12"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-72-13" name="__codelineno-72-13"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="n">productsService</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">productsService</span><span class="p">;</span>
+<a id="__codelineno-72-14" name="__codelineno-72-14"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-72-15" name="__codelineno-72-15"></a>
+<a id="__codelineno-72-16" name="__codelineno-72-16"></a><span class="w">    </span><span class="na">[HttpGet("")]</span>
+<a id="__codelineno-72-17" name="__codelineno-72-17"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">Product</span><span class="o">&gt;</span><span class="w"> </span><span class="n">List</span><span class="p">()</span>
+<a id="__codelineno-72-18" name="__codelineno-72-18"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-72-19" name="__codelineno-72-19"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">productsService</span><span class="p">.</span><span class="n">FindAll</span><span class="p">();</span>
+<a id="__codelineno-72-20" name="__codelineno-72-20"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-72-21" name="__codelineno-72-21"></a>
+<a id="__codelineno-72-22" name="__codelineno-72-22"></a><span class="w">    </span><span class="na">[HttpGet("{id:int}")]</span>
+<a id="__codelineno-72-23" name="__codelineno-72-23"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">IActionResult</span><span class="w"> </span><span class="nf">OneProduct</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">)</span>
+<a id="__codelineno-72-24" name="__codelineno-72-24"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-72-25" name="__codelineno-72-25"></a><span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">product</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">productsService</span><span class="p">.</span><span class="n">FindById</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<a id="__codelineno-72-26" name="__codelineno-72-26"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">product</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+<a id="__codelineno-72-27" name="__codelineno-72-27"></a><span class="w">        </span><span class="p">{</span>
+<a id="__codelineno-72-28" name="__codelineno-72-28"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nf">NotFound</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">$"Product no. {id} not found"</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-72-29" name="__codelineno-72-29"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-72-30" name="__codelineno-72-30"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nf">Ok</span><span class="p">(</span><span class="n">product</span><span class="p">);</span>
+<a id="__codelineno-72-31" name="__codelineno-72-31"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-72-32" name="__codelineno-72-32"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regels 11–13: dependency injection. De controller declareert in zijn constructor dat hij een <strong><em>[IProductsService]</em></strong> nodig heeft; <em>[ASP.NET Core]</em> levert hem het object dat voor dat type is geregistreerd (zie hieronder). De controller roept nooit <strong><em>[new ProductsService()]</em></strong> aan: hij kent deze klasse niet eens, alleen de interface. De implementatie kan worden vervangen (door een versie die een database leest, of door een testversie) zonder de controller te wijzigen;</li>
+<li>regels 17–19: de actie delegeert naar de service. De lijst wordt met JSON geserialiseerd;</li>
+<li>regels 23–30: <strong><em>[{id:int}]</em></strong> converteert de identificatiecode; bij een niet-bestaand product wordt een 404-antwoord teruggegeven. <strong><em>[Ok(object)]</em></strong> geeft een 200-antwoord terug waarvan de inhoud het in JSON geserialiseerde object is. <strong><em>[is null]</em></strong> controleert of een waarde null is.</li>
+</ul>
+<h3 id="265-de-controller-clientscontroller">2.6.5. <span style="color: #1f4d78">De controller ClientsController</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-73-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-73-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-73-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-73-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-73-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-73-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-73-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-73-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-73-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-73-10">10</a></span>
+<span class="normal"><a href="#__codelineno-73-11">11</a></span>
+<span class="normal"><a href="#__codelineno-73-12">12</a></span>
+<span class="normal"><a href="#__codelineno-73-13">13</a></span>
+<span class="normal"><a href="#__codelineno-73-14">14</a></span>
+<span class="normal"><a href="#__codelineno-73-15">15</a></span>
+<span class="normal"><a href="#__codelineno-73-16">16</a></span>
+<span class="normal"><a href="#__codelineno-73-17">17</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-73-1" name="__codelineno-73-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">Example06.Products</span><span class="p">;</span>
+<a id="__codelineno-73-2" name="__codelineno-73-2"></a><span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.AspNetCore.Mvc</span><span class="p">;</span>
+<a id="__codelineno-73-3" name="__codelineno-73-3"></a>
+<a id="__codelineno-73-4" name="__codelineno-73-4"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Example06.Clients</span><span class="p">;</span>
+<a id="__codelineno-73-5" name="__codelineno-73-5"></a>
+<a id="__codelineno-73-6" name="__codelineno-73-6"></a><span class="c1">// "primary constructor" (C# 12): de constructorparameter staat direct</span>
+<a id="__codelineno-73-7" name="__codelineno-73-7"></a><span class="c1">// na de klassenaam en is in de hele klasse bruikbaar</span>
+<a id="__codelineno-73-8" name="__codelineno-73-8"></a><span class="na">[Route("clients")]</span>
+<a id="__codelineno-73-9" name="__codelineno-73-9"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">ClientsController</span><span class="p">(</span><span class="n">IProductsService</span><span class="w"> </span><span class="n">productsService</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Controller</span>
+<a id="__codelineno-73-10" name="__codelineno-73-10"></a><span class="p">{</span>
+<a id="__codelineno-73-11" name="__codelineno-73-11"></a><span class="w">    </span><span class="na">[HttpGet("cart")]</span>
+<a id="__codelineno-73-12" name="__codelineno-73-12"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">object</span><span class="w"> </span><span class="nf">Cart</span><span class="p">()</span>
+<a id="__codelineno-73-13" name="__codelineno-73-13"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-73-14" name="__codelineno-73-14"></a><span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">productsService</span><span class="p">.</span><span class="n">FindAll</span><span class="p">();</span>
+<a id="__codelineno-73-15" name="__codelineno-73-15"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Jean Martin"</span><span class="p">,</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">products</span><span class="p">.</span><span class="n">Count</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">products</span><span class="p">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">Price</span><span class="p">)</span><span class="w"> </span><span class="p">};</span>
+<a id="__codelineno-73-16" name="__codelineno-73-16"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-73-17" name="__codelineno-73-17"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regel 9: een <strong>primaire constructor</strong> (<em>[C#]</em> 12): de constructorparameter wordt direct na de klassenaam geschreven. Hij kan in de hele klasse worden gebruikt: er hoeft geen kopie in een veld te worden gemaakt. Dit is de meest compacte vorm van dependency injection; ze wordt in de rest van dit document overal gebruikt. <strong><em>[ClientsController]</em></strong> ontvangt dezelfde service als <strong><em>[ProductsController]</em></strong>;</li>
+<li>regels 12–15: ze gebruikt de service om het totaal van een winkelwagen te berekenen. <strong><em>[Sum]</em></strong> (<em>[LINQ]</em>) telt de prijzen op.</li>
+</ul>
+<h3 id="266-registratie-van-services">2.6.6. <span style="color: #1f4d78">Registratie van services</span></h3>
+<p><em>[ASP.NET Core]</em> kan alleen een service leveren als het die kent: elke service wordt <strong>geregistreerd</strong> in <strong><em>[builder.Services]</em></strong>, samen met de <strong>levensduur</strong> ervan. Het bestand <strong><em>[Products/ProductsExtensions.cs]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-74-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-74-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-74-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-74-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-74-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-74-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-74-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-74-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-74-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-74-10">10</a></span>
+<span class="normal"><a href="#__codelineno-74-11">11</a></span>
+<span class="normal"><a href="#__codelineno-74-12">12</a></span>
+<span class="normal"><a href="#__codelineno-74-13">13</a></span>
+<span class="normal"><a href="#__codelineno-74-14">14</a></span>
+<span class="normal"><a href="#__codelineno-74-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-74-1" name="__codelineno-74-1"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">Example06.Products</span><span class="p">;</span>
+<a id="__codelineno-74-2" name="__codelineno-74-2"></a>
+<a id="__codelineno-74-3" name="__codelineno-74-3"></a><span class="c1">// een "extension method": ze wordt aangeroepen alsof ze deel uitmaakt van</span>
+<a id="__codelineno-74-4" name="__codelineno-74-4"></a><span class="c1">// IServiceCollection (builder.Services.AddProducts()). Ze groepeert de</span>
+<a id="__codelineno-74-5" name="__codelineno-74-5"></a><span class="c1">// registraties van het onderdeel "products" van de applicatie.</span>
+<a id="__codelineno-74-6" name="__codelineno-74-6"></a><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ProductsExtensions</span>
+<a id="__codelineno-74-7" name="__codelineno-74-7"></a><span class="p">{</span>
+<a id="__codelineno-74-8" name="__codelineno-74-8"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">IServiceCollection</span><span class="w"> </span><span class="nf">AddProducts</span><span class="p">(</span><span class="k">this</span><span class="w"> </span><span class="n">IServiceCollection</span><span class="w"> </span><span class="n">services</span><span class="p">)</span>
+<a id="__codelineno-74-9" name="__codelineno-74-9"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-74-10" name="__codelineno-74-10"></a><span class="w">        </span><span class="c1">// "wanneer een IProductsService wordt gevraagd, een ProductsService leveren";</span>
+<a id="__codelineno-74-11" name="__codelineno-74-11"></a><span class="w">        </span><span class="c1">// Singleton: één enkele instantie, gedeeld door alle verzoeken</span>
+<a id="__codelineno-74-12" name="__codelineno-74-12"></a><span class="w">        </span><span class="n">services</span><span class="p">.</span><span class="n">AddSingleton</span><span class="o">&lt;</span><span class="n">IProductsService</span><span class="p">,</span><span class="w"> </span><span class="n">ProductsService</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-74-13" name="__codelineno-74-13"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">services</span><span class="p">;</span>
+<a id="__codelineno-74-14" name="__codelineno-74-14"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-74-15" name="__codelineno-74-15"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regel 6: een statische klasse, die alleen statische methoden bevat;</li>
+<li>regel 8: een <strong>extensiemethode</strong>. Het sleutelwoord <strong><em>[this]</em></strong> vóór de eerste parameter maakt het mogelijk de methode aan te roepen alsof ze bij het type van die parameter hoort: <strong><em>[builder.Services.AddProducts()]</em></strong>. Zo voegen de bibliotheken van <em>[ASP.NET Core]</em> hun services toe (<strong><em>[AddControllers]</em></strong>, <strong><em>[AddAuthentication]</em></strong>...), en het is een goede manier om de registraties van een bepaald deel van de applicatie te groeperen;</li>
+<li>regel 12: „wanneer een klasse een <strong><em>[IProductsService]</em></strong> vraagt, lever dan een <strong><em>[ProductsService]</em></strong>.” <strong><em>[Singleton]</em></strong> is de levensduur van de service: één enkele instantie, die bij de eerste aanvraag wordt aangemaakt en door alle aanvragen wordt gedeeld. Er zijn nog twee andere levensduren: <strong><em>[Scoped]</em></strong> (één instantie per aanvraag) en [Transient] (één nieuwe instantie bij elke aanvraag). Hoofdstuk 6 komt hierop terug;</li>
+<li>regel 13: de methode geeft de lijst met services terug, zodat aanroepen aan elkaar kunnen worden geschakeld.</li>
+</ul>
+<p>Het bestand <strong><em>[Program.cs]</em></strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-75-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-75-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-75-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-75-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-75-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-75-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-75-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-75-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-75-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-75-10">10</a></span>
+<span class="normal"><a href="#__codelineno-75-11">11</a></span>
+<span class="normal"><a href="#__codelineno-75-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-75-1" name="__codelineno-75-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">Example06.Products</span><span class="p">;</span>
+<a id="__codelineno-75-2" name="__codelineno-75-2"></a>
+<a id="__codelineno-75-3" name="__codelineno-75-3"></a><span class="kt">var</span><span class="w"> </span><span class="n">builder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WebApplication</span><span class="p">.</span><span class="n">CreateBuilder</span><span class="p">(</span><span class="n">args</span><span class="p">);</span>
+<a id="__codelineno-75-4" name="__codelineno-75-4"></a>
+<a id="__codelineno-75-5" name="__codelineno-75-5"></a><span class="c1">// de MVC-services</span>
+<a id="__codelineno-75-6" name="__codelineno-75-6"></a><span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddControllers</span><span class="p">();</span>
+<a id="__codelineno-75-7" name="__codelineno-75-7"></a><span class="c1">// de services van het onderdeel "products" (zie Products/ProductsExtensions.cs)</span>
+<a id="__codelineno-75-8" name="__codelineno-75-8"></a><span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddProducts</span><span class="p">();</span>
+<a id="__codelineno-75-9" name="__codelineno-75-9"></a>
+<a id="__codelineno-75-10" name="__codelineno-75-10"></a><span class="kt">var</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="n">Build</span><span class="p">();</span>
+<a id="__codelineno-75-11" name="__codelineno-75-11"></a><span class="n">app</span><span class="p">.</span><span class="n">MapControllers</span><span class="p">();</span>
+<a id="__codelineno-75-12" name="__codelineno-75-12"></a><span class="n">app</span><span class="p">.</span><span class="n">Run</span><span class="p">();</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regel 1: de namespace van de extensiemethode;</li>
+<li>regel 8: de registratie van de productservice.</li>
+</ul>
+<p>Controllers worden daarentegen niet afzonderlijk geregistreerd: <strong><em>[AddControllers]</em></strong> vindt ze allemaal, en <em>[ASP.NET Core]</em> maakt voor elke aanvraag een nieuw controllerobject aan, waarin het de gevraagde services injecteert.</p>
+<h3 id="267-uitvoering">2.6.7. <span style="color: #1f4d78">Uitvoering</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-76-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-76-1" name="__codelineno-76-1"></a>curl -i http://localhost:5000/products
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-77-1">1</a></span>
+<span class="normal"><a href="#__codelineno-77-2">2</a></span>
+<span class="normal"><a href="#__codelineno-77-3">3</a></span>
+<span class="normal"><a href="#__codelineno-77-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-77-1" name="__codelineno-77-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-77-2" name="__codelineno-77-2"></a>Content-Type: application/json; charset=utf-8
+<a id="__codelineno-77-3" name="__codelineno-77-3"></a>
+<a id="__codelineno-77-4" name="__codelineno-77-4"></a>[{"id":1,"name":"pen","price":1.5},{"id":2,"name":"notebook","price":3.2},{"id":3,"name":"eraser","price":0.8}]
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-78-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-78-1" name="__codelineno-78-1"></a>curl -i http://localhost:5000/products/2
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-79-1">1</a></span>
+<span class="normal"><a href="#__codelineno-79-2">2</a></span>
+<span class="normal"><a href="#__codelineno-79-3">3</a></span>
+<span class="normal"><a href="#__codelineno-79-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-79-1" name="__codelineno-79-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-79-2" name="__codelineno-79-2"></a>Content-Type: application/json; charset=utf-8
+<a id="__codelineno-79-3" name="__codelineno-79-3"></a>
+<a id="__codelineno-79-4" name="__codelineno-79-4"></a>{"id":2,"name":"notebook","price":3.2}
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-80-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-80-1" name="__codelineno-80-1"></a>curl -i http://localhost:5000/products/9
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-81-1">1</a></span>
+<span class="normal"><a href="#__codelineno-81-2">2</a></span>
+<span class="normal"><a href="#__codelineno-81-3">3</a></span>
+<span class="normal"><a href="#__codelineno-81-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-81-1" name="__codelineno-81-1"></a>HTTP/1.1 404 Not Found
+<a id="__codelineno-81-2" name="__codelineno-81-2"></a>Content-Type: application/json; charset=utf-8
+<a id="__codelineno-81-3" name="__codelineno-81-3"></a>
+<a id="__codelineno-81-4" name="__codelineno-81-4"></a>{"message":"Product no. 9 not found"}
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-82-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-82-1" name="__codelineno-82-1"></a>curl -i http://localhost:5000/clients/cart
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-83-1">1</a></span>
+<span class="normal"><a href="#__codelineno-83-2">2</a></span>
+<span class="normal"><a href="#__codelineno-83-3">3</a></span>
+<span class="normal"><a href="#__codelineno-83-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-83-1" name="__codelineno-83-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-83-2" name="__codelineno-83-2"></a>Content-Type: application/json; charset=utf-8
+<a id="__codelineno-83-3" name="__codelineno-83-3"></a>
+<a id="__codelineno-83-4" name="__codelineno-83-4"></a>{"client":"Jean Martin","items":3,"total":5.5}
+</code></pre></div></td></tr></table></div>
+<p>De casus is precies zo opgebouwd: lichte controllers die delegeren aan geïnjecteerde services, die door interfaces worden beschreven en in <strong><em>[Program.cs]</em></strong> worden geregistreerd.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze tutorial, geschreven door de AI <strong>Claude</strong> van Anthropic in opdracht van <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld onder de voorwaarden van de licentie
+        <em>Creative Commons Naamsvermelding – Niet-commercieel –
+        Gelijk delen 3.0 Unported</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
